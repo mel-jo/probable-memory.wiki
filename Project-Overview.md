@@ -51,7 +51,8 @@ Samples are collected from the three strains of _S. rimosus_ - R7, HP126, DV3
 
 
 ## Project Pipeline
-![pipeline](https://github.com/user-attachments/assets/eedd9c50-0871-4455-8d74-cb56795a54b5)
+![GA_proj_pipeline](https://github.com/user-attachments/assets/69afa5a9-c386-4f25-8be3-0addde1a3282)
+
 
 ## Timeframe
 
@@ -200,7 +201,7 @@ Samples are collected from the three strains of _S. rimosus_ - R7, HP126, DV3
     <td>Gene Enrichment Analysis</td>
     <td>Incomplete</td>
     <td>List of DE genes from DESeq2 results</td>
-    <td>clusterProfiler + refining with rrygo</td>
+    <td>clusterProfiler + refining with rrvgo</td>
     <td>2 hrs</td>
   </tr>
 
@@ -250,5 +251,37 @@ Samples are collected from the three strains of _S. rimosus_ - R7, HP126, DV3
   </tr>
 </table>
 
-##Data management plan
+## Data management plan
+This is the way all the data and results would be managed in UPPMAX. Each folder will also contain a readme file to describe the contents, and the naming convention used in the files of that folder. 
 
+```
+project/
+├── data/
+│   ├── raw_data/               (has symbolic links to the raw data files in project folder)
+│   ├── trimmed/                (preprocessed reads)
+│   ├── results/
+│       ├── assemblies/         (final genome assemblies)
+│       ├── annotations/        (GFF/GBK from Prokka, eggNOG-mapper)
+│       ├── snp/                (VCF files from SNP analysis using BCFtools)
+│       ├── rna_counts/         (read count matrices from featureCounts)
+│       ├── de_results/         (DESeq2 output tables)
+│       ├── gene_enrichment/    (clusterProfiler and rrvgo results)
+│       ├── metabolic_maps/     (any reconstructions)
+│       ├── synteny/            (MUMmerplot + ACT outputs)
+│       ├── plasmid_eval/       (results for plasmid evaluation) 
+│           ├── annotation/       
+│           ├── blast/       
+│       ├── plots/              (any miscellaneous plots for later, for eg. Saturation analysis) 
+├── analyses/                   (all log files and intermediate files)
+│   ├── assembly/
+│   ├── mapping/
+│   ├── DE_analysis/
+│   ├── extra_analyses/
+├── scripts/                    (bash, R, python scripts used for the analyses)
+│   ├── assembly/
+│   ├── mapping/
+│   ├── DE_analysis/
+│   ├── extra_analyses/
+├── metadata/
+    ├── sample_info.csv
+```
