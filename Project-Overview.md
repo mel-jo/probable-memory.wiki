@@ -16,38 +16,239 @@ In this project, the aim is to investigate the genetic and regulatory mechanisms
 ## Samples and Data used
 Samples are collected from the three strains of _S. rimosus_ - R7, HP126, DV3
 
-| Data              | Sample                                         | Tool               |
-| ----------------- | ---------------------------------------------- | ------------------ |
-| DNA Long reads    | Strains – R7, HP126, DV3                       | Nanopore - GridION |
-| DNA Short reads   | Strains – R7, HP126, DV3                       | Illumina - MiSeq   |
-| Reference genomes | Strains – R7, HP126, DV3                       | \-                 |
-| RNA Short reads   | Triplicate samples of strains - R7, HP126, DV3 | Illumina - NextSeq |
+<table>
+  <tr>
+    <th>Data</th>
+    <th>Sample</th>
+    <th>Tool used</th>
+    <th>Additional details</th>
+  </tr>
+  <tr>
+    <td rowspan="2">Whole genome sequencing</td>
+    <td>DNA long reads; Strains – R7, HP126, DV3</td>
+    <td>Nanopore - GridION</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>DNA short reads; Strains – R7, HP126, DV3</td>
+    <td>Illumina - MiSeq</td>
+    <td>2 * 300bp reads</td>
+  </tr>
+  <tr>
+    <td>Reference genomes</td>
+    <td>Strains – R7, HP126, DV3</td>
+    <td>-</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>RNA sequencing</td>
+    <td>RNA short reads; Triplicate samples of strains - R7, HP126, DV3</td>
+    <td>Illumina - NextSeq</td>
+    <td>Single end 75bp reads</td>
+  </tr>
+</table>
+
+
 
 ## Project Pipeline
-![GA_proj_pipeline](https://github.com/user-attachments/assets/c0dd2855-3ce1-4cb5-9541-c885ea2c2053)
+![pipeline](https://github.com/user-attachments/assets/eedd9c50-0871-4455-8d74-cb56795a54b5)
 
 ## Timeframe
 
-| Deadline (at 11.59 pm)     | Process                                     | Status     | Data Type                                                                  | Software                              | Estimated Time |
-| --------------------------- | ------------------------------------------- | ---------- | -------------------------------------------------------------------------- | ------------------------------------- | -------------- |
-| 3<sup>rd</sup> April, 2025  | Project Planning                            | Incomplete | \-                                                                         | GitHub                                | \-             |
-| 5<sup>th</sup> April, 2025  | Preprocessing of Long Reads                 | Incomplete | Nanopore                                                                   | Porechop + FastQC                     | 5 hrs          |
-| 5<sup>th</sup> April, 2025  | Preprocessing of Short Reads                | Incomplete | Illumina                                                                   | Trimmomatic + FastQC                  | 2 hrs          |
-| 8<sup>th</sup> April, 2025  | Long reads error correction                 | Incomplete | Nanopore                                                                   | Canu                                  | 4 hrs          |
-| 8<sup>th</sup> April, 2025  | Genome Assembly                             | Incomplete | Corrected DNA long reads                                                   | Flye                                  | 6 hrs          |
-| 10<sup>th</sup> April, 2025 | Assembly polishing                          | Incomplete | Rough DNA assemblies + Pre-processed DNA short reads                       | Pilon                                 | 1 hrs          |
-| 10<sup>th</sup> April, 2025 | Assembly evaluation                         | Incomplete | Polished DNA assemblies + Reference genome                                 | QUAST                                 | 15 mins        |
-| 15<sup>th</sup> April, 2025 | Genome annotation                           | Incomplete | Polished DNA assemblies + reference annotation from NCBI assembly database | PROKKA + eggnog-mapper                | 2 days         |
-| 22<sup>nd</sup> April, 2025 | DNA reads mapping for SNP analysis          | Incomplete | Polished DNA assemblies + Pre-processed DNA short reads                    | BWA                                   | 1 hr           |
-| 22<sup>nd</sup> April, 2025 | RNA reads mapping for DE analysis           | Incomplete | Polished DNA assemblies + Pre-processed RNA short reads                    | BWA                                   | 4 hrs          |
-| 25<sup>th</sup> April, 2025 | SNP analysis                                | Incomplete | Results from mapping DNA short reads to the assemblies                     | BCFtools                              | 12 hrs         |
-| 1<sup>st</sup> May, 2025    | Reads counting                              | Incomplete | Results from mapping RNA short reads to the assemblies                     | featureCounts                         | 2 hrs          |
-| 1<sup>st</sup> May, 2025    | Saturation analysis                         | Incomplete | Read count matrix                                                          | RStudio                               | 2 hrs          |
-| 1<sup>st</sup> May, 2025    | Differential expression analysis            | Incomplete | Read count matrix                                                          | DESeq2                                | 2 hrs          |
-| 5<sup>th</sup> May, 2025    | Synteny Analysis                            | Incomplete | Polished DNA assemblies                                                    | MUMmerplot + ACT                      | 12 hrs         |
-| 9<sup>th</sup> May, 2025    | Gene Enrichment Analysis                    | Incomplete | List of DE genes from DESeq2 results                                       | clusterProfiler + refining with rrvgo | 2 hrs          |
-| 13<sup>th</sup> May, 2025   | Metabolic mapping                           | Incomplete | Annotated gene assemblies                                                  | w/ KEGG mapper                        | 12 hrs         |
-| 15<sup>th</sup> May, 2025   | Plasmid annotation                          | Incomplete | .FASTA files of plasmid                                                    | PROKKA + eggnog-mapper                | 2 days         |
-| 19<sup>th</sup> May, 2025   | Search of similar plasmids in other species | Incomplete | .FASTA files of plasmid                                                    | BLASTn                                | 12 hrs         |
-| 23<sup>rd</sup> May, 2025   | Wiki submission                             | Incomplete | \-                                                                         | GitHub                                | \-             |
-| 28<sup>th</sup> May, 2025   | Presentation                                | Incomplete | \-                                                                         | \-                                    | \-             |
+<table>
+  <tr>
+    <th>Deadline</th>
+    <th>Process</th>
+    <th>Status</th>
+    <th>Data Type</th>
+    <th>Software</th>
+    <th>Estimated Time</th>
+  </tr>
+
+  <tr>
+    <td>3rd April, 2025</td>
+    <td>Project Planning</td>
+    <td>Incomplete</td>
+    <td>-</td>
+    <td>GitHub</td>
+    <td>-</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">5th April, 2025</td>
+    <td>Pre-processing of Long Reads</td>
+    <td>Incomplete</td>
+    <td>Nanopore</td>
+    <td>Porechop + FastQC</td>
+    <td>5 hrs</td>
+  </tr>
+  <tr>
+    <td>Pre-processing of Short Reads</td>
+    <td>Incomplete</td>
+    <td>Illumina</td>
+    <td>Trimmomatic + FastQC</td>
+    <td>2 hrs</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">8th April, 2025</td>
+    <td>Long reads error correction</td>
+    <td>Incomplete</td>
+    <td>Nanopore</td>
+    <td>Canu</td>
+    <td>4 hrs</td>
+  </tr>
+  <tr>
+    <td>Genome Assembly</td>
+    <td>Incomplete</td>
+    <td>Corrected DNA long reads</td>
+    <td>Flye</td>
+    <td>12 hrs</td>
+  </tr>
+
+  <tr>
+    <td rowspan="3">10th April, 2025</td>
+    <td>DNA reads mapping to the assemblies for polishing</td>
+    <td>Incomplete</td>
+    <td>Pre-processed DNA short reads</td>
+    <td>BWA</td>
+    <td>1 hr</td>
+  </tr>
+  <tr>
+    <td>Assembly polishing</td>
+    <td>Incomplete</td>
+    <td>Rough genome assemblies + Pre-processed DNA short reads</td>
+    <td>Pilon</td>
+    <td>1 hr</td>
+  </tr>
+  <tr>
+    <td>Assembly evaluation</td>
+    <td>Incomplete</td>
+    <td>Polished genome assemblies + Reference genome</td>
+    <td>QUAST</td>
+    <td>15 mins</td>
+  </tr>
+
+  <tr>
+    <td>15th April, 2025</td>
+    <td>Genome annotation</td>
+    <td>Incomplete</td>
+    <td>Polished genome assemblies + reference annotation from NCBI</td>
+    <td>PROKKA + eggnog-mapper</td>
+    <td>2 days</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">22nd April, 2025</td>
+    <td>Mutant DNA short reads mapping to the wild-type assembly for SNP analysis</td>
+    <td>Incomplete</td>
+    <td>Polished wild-type genome assembly + Pre-processed mutant DNA short reads</td>
+    <td>BWA</td>
+    <td>1 hr</td>
+  </tr>
+  <tr>
+    <td>RNA reads mapping for DE analysis</td>
+    <td>Incomplete</td>
+    <td>Polished and annotated genome assemblies + Pre-processed RNA short reads</td>
+    <td>BWA</td>
+    <td>4 hrs</td>
+  </tr>
+
+  <tr>
+    <td>25th April, 2025</td>
+    <td>SNP analysis</td>
+    <td>Incomplete</td>
+    <td>Results from mapping DNA short reads to the assemblies</td>
+    <td>BCFtools</td>
+    <td>12 hrs</td>
+  </tr>
+
+  <tr>
+    <td rowspan="3">1st May, 2025</td>
+    <td>Reads counting</td>
+    <td>Incomplete</td>
+    <td>Results from mapping RNA short reads to the assemblies</td>
+    <td>featureCounts</td>
+    <td>2 hrs</td>
+  </tr>
+  <tr>
+    <td>Saturation analysis</td>
+    <td>Incomplete</td>
+    <td>Read count matrix</td>
+    <td>RStudio</td>
+    <td>2 hrs</td>
+  </tr>
+  <tr>
+    <td>Differential expression analysis</td>
+    <td>Incomplete</td>
+    <td>Read count matrix</td>
+    <td>DESeq2</td>
+    <td>2 hrs</td>
+  </tr>
+
+  <tr>
+    <td>5th May, 2025</td>
+    <td>Synteny Analysis</td>
+    <td>Incomplete</td>
+    <td>Polished genome assemblies</td>
+    <td>MUMmerplot + ACT</td>
+    <td>2 hrs</td>
+  </tr>
+
+  <tr>
+    <td>9th May, 2025</td>
+    <td>Gene Enrichment Analysis</td>
+    <td>Incomplete</td>
+    <td>List of DE genes from DESeq2 results</td>
+    <td>clusterProfiler + refining with rrygo</td>
+    <td>2 hrs</td>
+  </tr>
+
+  <tr>
+    <td>13th May, 2025</td>
+    <td>Metabolic mapping</td>
+    <td>Incomplete</td>
+    <td>Annotated gene assemblies</td>
+    <td>w/ KEGG mapper</td>
+    <td>2 hrs</td>
+  </tr>
+
+  <tr>
+    <td>15th May, 2025</td>
+    <td>Plasmid annotation</td>
+    <td>Incomplete</td>
+    <td>.FASTA files of plasmid</td>
+    <td>PROKKA + eggnog-mapper</td>
+    <td>2 hrs</td>
+  </tr>
+
+  <tr>
+    <td>19th May, 2025</td>
+    <td>Search of similar plasmids in other species</td>
+    <td>Incomplete</td>
+    <td>.FASTA files of plasmid</td>
+    <td>BLASTn</td>
+    <td>12 hrs</td>
+  </tr>
+
+  <tr>
+    <td>23rd May, 2025</td>
+    <td>Wiki submission</td>
+    <td>Incomplete</td>
+    <td>-</td>
+    <td>GitHub</td>
+    <td>-</td>
+  </tr>
+
+  <tr>
+    <td>28th May, 2025</td>
+    <td>Presentation</td>
+    <td>Incomplete</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+  </tr>
+</table>
+
+##Data management plan
+
