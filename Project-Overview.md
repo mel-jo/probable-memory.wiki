@@ -42,7 +42,7 @@ Samples are collected from the three strains of _S. rimosus_ - R7, HP126, DV3
     <td>RNA sequencing</td>
     <td>RNA short reads; Triplicate samples of strains - R7, HP126, DV3</td>
     <td>Illumina - NextSeq</td>
-    <td>Single end 75bp reads</td>
+    <td>2 * 75bp reads</td>
   </tr>
 </table>
 
