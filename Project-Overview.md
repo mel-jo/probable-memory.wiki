@@ -4,14 +4,12 @@ In this project, the aim is to investigate the genetic and regulatory mechanisms
 * HP126 – An industrial grade oxytetracycline overproducer, obtained after several rounds of random mutagenesis and selection
 * DV3 – Mutant strain obtained after deletion of oxytetracycline gene cluster in HP126. 
 
-## Main objectives of this project
-* Making a polished genome assembly of all three strains
-* Creating a refined annotation of the genes in the three genomes 
-* To map the annotated genes detected in these genomes onto KEGG metabolic pathways 
-* Single Nucleotide Polymorphic analysis between mutants and wild-types
-* Differential expression analysis between R7 vs HP126 and R7 vs DV3
-* Studying the synteny and gene arrangement in the three genomes
-* Comparative study of the genes in the plasmids across strains and with other species
+## Key Goals of this project
+* To generate high quality annotated genome assemblies of the three strains using Nanopore and lllumina sequencing data: Assembly and Annotation
+* To investigate transcriptional changes associated with overproduction and heterologous expression: Transcriptomic analyses including differential expression analyses between R7 and the mutants
+* To compare genomic structure and sequence variations between the strains: Synteny and SNP's analysis
+* To identify enriched biological processes and pathways: Metabolic reconstruction
+* To characterize plasmid gene content and their potential roles
 
 ## Samples and Data used
 Samples are collected from the three strains of _S. rimosus_ - R7, HP126, DV3
