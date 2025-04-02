@@ -1,8 +1,6 @@
 # A multi-omics approach to study Streptomyces rimosus mutants and the mechanisms involved in oxytetracycline overproduction 
 
-In this project, the aim is to investigate the genetic and regulatory mechanisms responsible for the overproduction of oxytetracycline in _Streptomyces rimosus_ mutant strains using a multi-omics approach.  The genome and transcriptome data collected by Beganovic et al., is used here and they are from wild type _S. rimosus_ (R7) and two mutant strains
-* HP126 – An industrial grade oxytetracycline overproducer, obtained after several rounds of random mutagenesis and selection
-* DV3 – Mutant strain obtained after deletion of oxytetracycline gene cluster in HP126. 
+In this project, the aim is to investigate the genetic and regulatory mechanisms responsible for the overproduction of oxytetracycline in _Streptomyces rimosus_ mutant strains using a multi-omics approach.  
 
 ## Key Goals of this project
 * To generate high quality annotated genome assemblies of the three strains using Nanopore and lllumina sequencing data: Assembly and Annotation
@@ -12,7 +10,9 @@ In this project, the aim is to investigate the genetic and regulatory mechanisms
 * To characterize plasmid gene content and their potential roles
 
 ## Samples and Data used
-Samples are collected from the three strains of _S. rimosus_ - R7, HP126, DV3
+The genome and transcriptome data collected by [Beganovic et al.,](https://doi.org/10.1186/s12934-023-02215-x) is used here and they are from wild type _S. rimosus_ (R7) and two mutant strains
+* HP126 – An industrial grade oxytetracycline overproducer, obtained after several rounds of random mutagenesis and selection
+* DV3 – Mutant strain obtained after deletion of oxytetracycline gene cluster in HP126. 
 
 <table>
   <tr>
@@ -49,8 +49,7 @@ Samples are collected from the three strains of _S. rimosus_ - R7, HP126, DV3
 
 
 ## Project Pipeline
-![GA_proj_pipeline](https://github.com/user-attachments/assets/69afa5a9-c386-4f25-8be3-0addde1a3282)
-
+![GA_proj_pipeline](https://github.com/user-attachments/assets/c576bebe-8986-4a10-9b8f-6794b3abfab4)
 
 ## Timeframe
 
@@ -216,7 +215,7 @@ Samples are collected from the three strains of _S. rimosus_ - R7, HP126, DV3
     <td>15th May, 2025</td>
     <td>Plasmid annotation</td>
     <td>Incomplete</td>
-    <td>.FASTA files of plasmid</td>
+    <td>Plasmid contig from the polished genome assemblies + reference annotation from NCBI</td>
     <td>PROKKA + eggnog-mapper</td>
     <td>2 hrs</td>
   </tr>
@@ -225,7 +224,7 @@ Samples are collected from the three strains of _S. rimosus_ - R7, HP126, DV3
     <td>19th May, 2025</td>
     <td>Search of similar plasmids in other species</td>
     <td>Incomplete</td>
-    <td>.FASTA files of plasmid</td>
+    <td>Plasmid contig from the polished genome assemblies</td>
     <td>BLASTn</td>
     <td>12 hrs</td>
   </tr>
