@@ -255,30 +255,28 @@ This is the way all the data and results would be managed in UPPMAX. Each folder
 ```
 project/
 ├── data/
-│   ├── raw_data/               (has symbolic links to the raw data files in project folder)
-│   ├── trimmed/                (preprocessed reads)
-│   ├── results/
-│       ├── assemblies/         (final genome assemblies)
-│       ├── annotations/        (GFF/GBK from Prokka, eggNOG-mapper)
-│       ├── snp/                (VCF files from SNP analysis using BCFtools)
-│       ├── rna_counts/         (read count matrices from featureCounts)
-│       ├── de_results/         (DESeq2 output tables)
-│       ├── gene_enrichment/    (clusterProfiler and rrvgo results)
-│       ├── metabolic_maps/     (any reconstructions)
-│       ├── synteny/            (MUMmerplot + ACT outputs)
-│       ├── plasmid_eval/       (results for plasmid evaluation) 
-│           ├── annotation/       
-│           ├── blast/       
-│       ├── plots/              (any miscellaneous plots for later, for eg. Saturation analysis) 
-├── analyses/                   (all log files and intermediate files)
+│   ├── raw_data/           (has symbolic links to the raw data files in project folder)
+│   ├── trimmed/            (preprocessed reads)
+├── analyses_results/       (all log files, outputs and intermediate files)
+│   ├── assemblies/         (final genome assemblies)
+│   ├── annotations/        (GFF/GBK from Prokka, eggNOG-mapper)
+│   ├── snp/                (VCF files from SNP analysis using BCFtools)
+│   ├── rna_counts/         (read count matrices from featureCounts)
+│   ├── de_results/         (DESeq2 output tables)
+│   ├── gene_enrichment/    (clusterProfiler and rrvgo results)
+│   ├── metabolic_maps/     (any reconstructions)
+│   ├── synteny/            (MUMmerplot + ACT outputs)
+│   ├── plasmid_eval/       (results for plasmid evaluation) 
+│       ├── annotation/       
+│       ├── blast/       
+│   ├── plots/              (any miscellaneous plots for later, for eg. Saturation analysis)
+├── scripts/                (bash, R, python scripts used for the analyses)
+│   ├── preprocessing/
 │   ├── assembly/
 │   ├── mapping/
+│   ├── annotations/
 │   ├── DE_analysis/
-│   ├── extra_analyses/
-├── scripts/                    (bash, R, python scripts used for the analyses)
-│   ├── assembly/
-│   ├── mapping/
-│   ├── DE_analysis/
+│   ├── synteny/
 │   ├── extra_analyses/
 ├── metadata/
     ├── sample_info.csv
