@@ -46,10 +46,8 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   </tr>
 </table>
 
-
-
 ## Project Pipeline
-![GA_proj_pipeline](https://github.com/user-attachments/assets/c576bebe-8986-4a10-9b8f-6794b3abfab4)
+![GA_proj_pipeline](https://github.com/user-attachments/assets/ce1e2622-ba8d-45df-9f55-674b81275c68)
 
 ## Timeframe
 
@@ -62,22 +60,20 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <th>Software</th>
     <th>Estimated Time</th>
   </tr>
-
   <tr>
-    <td>3rd April, 2025</td>
+    <td rowspan="1">3rd April, 2025</td>
     <td>Project Planning</td>
     <td>Incomplete</td>
     <td>-</td>
     <td>GitHub</td>
     <td>-</td>
   </tr>
-
   <tr>
     <td rowspan="2">5th April, 2025</td>
     <td>Pre-processing of Long Reads</td>
     <td>Incomplete</td>
     <td>Nanopore</td>
-    <td>Porechop + FastQC</td>
+    <td>Nanoplot + NanoFilt + PoreChop</td>
     <td>5 hrs</td>
   </tr>
   <tr>
@@ -87,30 +83,28 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>Trimmomatic + FastQC</td>
     <td>2 hrs</td>
   </tr>
-
   <tr>
     <td rowspan="2">8th April, 2025</td>
     <td>Long reads error correction</td>
     <td>Incomplete</td>
     <td>Nanopore</td>
     <td>Canu</td>
-    <td>4 hrs</td>
+    <td>12 hrs</td>
   </tr>
   <tr>
     <td>Genome Assembly</td>
     <td>Incomplete</td>
     <td>Corrected DNA long reads</td>
     <td>Flye</td>
-    <td>12 hrs</td>
+    <td>1 day</td>
   </tr>
-
   <tr>
-    <td rowspan="3">10th April, 2025</td>
+    <td rowspan="4">10th April, 2025</td>
     <td>DNA reads mapping to the assemblies for polishing</td>
     <td>Incomplete</td>
     <td>Pre-processed DNA short reads</td>
     <td>BWA</td>
-    <td>1 hr</td>
+    <td>3 hrs</td>
   </tr>
   <tr>
     <td>Assembly polishing</td>
@@ -120,47 +114,50 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>1 hr</td>
   </tr>
   <tr>
+    <td>Short reads assembly</td>
+    <td>Incomplete</td>
+    <td>Pre-processed DNA short reads</td>
+    <td>SPADES</td>
+    <td>6 hrs</td>
+  </tr>
+  <tr>
     <td>Assembly evaluation</td>
     <td>Incomplete</td>
     <td>Polished genome assemblies + Reference genome</td>
     <td>QUAST</td>
     <td>15 mins</td>
   </tr>
-
   <tr>
-    <td>15th April, 2025</td>
+    <td rowspan="1">15th April, 2025</td>
     <td>Genome annotation</td>
     <td>Incomplete</td>
-    <td>Polished genome assemblies + reference annotation from NCBI</td>
+    <td>Best genome assembly + reference annotation from NCBI assembly database</td>
     <td>PROKKA + eggnog-mapper</td>
     <td>2 days</td>
   </tr>
-
   <tr>
     <td rowspan="2">22nd April, 2025</td>
     <td>Mutant DNA short reads mapping to the wild-type assembly for SNP analysis</td>
     <td>Incomplete</td>
-    <td>Polished wild-type genome assembly + Pre-processed mutant DNA short reads</td>
+    <td>Best wild-type genome assembly + Pre-processed mutant DNA short reads</td>
     <td>BWA</td>
     <td>1 hr</td>
   </tr>
   <tr>
     <td>RNA reads mapping for DE analysis</td>
     <td>Incomplete</td>
-    <td>Polished and annotated genome assemblies + Pre-processed RNA short reads</td>
+    <td>Annotated genome assemblies + Pre-processed RNA short reads</td>
     <td>BWA</td>
     <td>4 hrs</td>
   </tr>
-
   <tr>
-    <td>25th April, 2025</td>
+    <td rowspan="1">25th April, 2025</td>
     <td>SNP analysis</td>
     <td>Incomplete</td>
     <td>Results from mapping DNA short reads to the assemblies</td>
     <td>BCFtools</td>
     <td>12 hrs</td>
   </tr>
-
   <tr>
     <td rowspan="3">1st May, 2025</td>
     <td>Reads counting</td>
@@ -183,63 +180,56 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>DESeq2</td>
     <td>2 hrs</td>
   </tr>
-
   <tr>
-    <td>5th May, 2025</td>
+    <td rowspan="1">5th May, 2025</td>
     <td>Synteny Analysis</td>
     <td>Incomplete</td>
     <td>Polished genome assemblies</td>
     <td>MUMmerplot + ACT</td>
     <td>2 hrs</td>
   </tr>
-
   <tr>
-    <td>9th May, 2025</td>
+    <td rowspan="1">9th May, 2025</td>
     <td>Gene Enrichment Analysis</td>
     <td>Incomplete</td>
     <td>List of DE genes from DESeq2 results</td>
-    <td>clusterProfiler + refining with rrvgo</td>
+    <td>clusterProfiler + refining with rvgo</td>
     <td>2 hrs</td>
   </tr>
-
   <tr>
-    <td>13th May, 2025</td>
+    <td rowspan="1">13th May, 2025</td>
     <td>Metabolic mapping</td>
     <td>Incomplete</td>
     <td>Annotated gene assemblies</td>
     <td>w/ KEGG mapper</td>
     <td>2 hrs</td>
   </tr>
-
   <tr>
-    <td>15th May, 2025</td>
+    <td rowspan="1">15th May, 2025</td>
     <td>Plasmid annotation</td>
     <td>Incomplete</td>
     <td>Plasmid contig from the polished genome assemblies + reference annotation from NCBI</td>
     <td>PROKKA + eggnog-mapper</td>
-    <td>2 hrs</td>
+    <td>2 days</td>
   </tr>
-
   <tr>
-    <td>19th May, 2025</td>
+    <td rowspan="1">19th May, 2025</td>
     <td>Search of similar plasmids in other species</td>
     <td>Incomplete</td>
     <td>Plasmid contig from the polished genome assemblies</td>
     <td>BLASTn</td>
     <td>12 hrs</td>
   </tr>
-
   <tr>
-    <td>23rd May, 2025</td>
+    <td rowspan="1">23rd May, 2025</td>
     <td>Wiki submission</td>
     <td>Incomplete</td>
     <td>-</td>
     <td>GitHub</td>
     <td>-</td>
   </tr>
-
   <tr>
-    <td>28th May, 2025</td>
+    <td rowspan="1">28th May, 2025</td>
     <td>Presentation</td>
     <td>Incomplete</td>
     <td>-</td>
