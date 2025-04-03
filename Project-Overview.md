@@ -47,7 +47,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
 </table>
 
 ## Project Pipeline
-![GA_proj_pipeline](https://github.com/user-attachments/assets/766df3c1-2959-4a42-9d62-1c2fce4feaf2)
+![GA_proj_pipeline](https://github.com/user-attachments/assets/43753745-8b3f-46a4-84c8-7535b1831d87)
 
 ## Timeframe
 
@@ -72,36 +72,29 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td rowspan="2">5th April, 2025</td>
     <td>Pre-processing of Long Reads</td>
     <td>Incomplete</td>
-    <td>Nanopore</td>
-    <td>Nanoplot + PoreChop</td>
-    <td>5 hrs</td>
+    <td>Nanopore (DNA Long Reads)</td>
+    <td>Nanoplot + Canu</td>
+    <td>12 hrs</td>
   </tr>
   <tr>
     <td>Pre-processing of Short Reads</td>
     <td>Incomplete</td>
-    <td>Illumina</td>
-    <td>Trimmomatic + FastQC</td>
+    <td>Illumina (DNA and RNA short reads)</td>
+    <td>FastQC + Trimmomatic</td>
     <td>2 hrs</td>
   </tr>
   <tr>
-    <td rowspan="3">8th April, 2025</td>
-    <td>Long reads error correction</td>
-    <td>Incomplete</td>
-    <td>Nanopore</td>
-    <td>Canu</td>
-    <td>12 hrs</td>
-  </tr>
-  <tr>
+    <td rowspan="2">8th April, 2025</td>
     <td>Genome Assembly with corrected Long reads</td>
     <td>Incomplete</td>
-    <td>Corrected DNA long reads</td>
+    <td>Pre-processed DNA long reads</td>
     <td>Flye</td>
     <td>6 hrs</td>
   </tr>
   <tr>
-    <td>Genome Assembly with only pre-processed Long reads</td>
+    <td>Genome Assembly with normal Long reads</td>
     <td>Incomplete</td>
-    <td>Pre-processed DNA long reads</td>
+    <td>DNA long reads</td>
     <td>Flye</td>
     <td>6 hrs</td>
   </tr>
