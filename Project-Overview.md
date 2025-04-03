@@ -47,7 +47,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
 </table>
 
 ## Project Pipeline
-![GA_proj_pipeline](https://github.com/user-attachments/assets/cb920b83-bd11-4e48-a75e-5f72bb569f80)
+![GA_proj_pipeline](https://github.com/user-attachments/assets/766df3c1-2959-4a42-9d62-1c2fce4feaf2)
 
 ## Timeframe
 
@@ -73,7 +73,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>Pre-processing of Long Reads</td>
     <td>Incomplete</td>
     <td>Nanopore</td>
-    <td>Nanoplot + NanoFilt + PoreChop</td>
+    <td>Nanoplot + PoreChop</td>
     <td>5 hrs</td>
   </tr>
   <tr>
