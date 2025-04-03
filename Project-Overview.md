@@ -47,7 +47,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
 </table>
 
 ## Project Pipeline
-![GA_proj_pipeline](https://github.com/user-attachments/assets/ce1e2622-ba8d-45df-9f55-674b81275c68)
+![GA_proj_pipeline](https://github.com/user-attachments/assets/cb920b83-bd11-4e48-a75e-5f72bb569f80)
 
 ## Timeframe
 
@@ -84,7 +84,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>2 hrs</td>
   </tr>
   <tr>
-    <td rowspan="2">8th April, 2025</td>
+    <td rowspan="3">8th April, 2025</td>
     <td>Long reads error correction</td>
     <td>Incomplete</td>
     <td>Nanopore</td>
@@ -92,11 +92,18 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>12 hrs</td>
   </tr>
   <tr>
-    <td>Genome Assembly</td>
+    <td>Genome Assembly with corrected Long reads</td>
     <td>Incomplete</td>
     <td>Corrected DNA long reads</td>
     <td>Flye</td>
-    <td>1 day</td>
+    <td>6 hrs</td>
+  </tr>
+  <tr>
+    <td>Genome Assembly with only pre-processed Long reads</td>
+    <td>Incomplete</td>
+    <td>Pre-processed DNA long reads</td>
+    <td>Flye</td>
+    <td>6 hrs</td>
   </tr>
   <tr>
     <td rowspan="4">10th April, 2025</td>
@@ -193,7 +200,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>Gene Enrichment Analysis</td>
     <td>Incomplete</td>
     <td>List of DE genes from DESeq2 results</td>
-    <td>clusterProfiler + refining with rvgo</td>
+    <td>clusterProfiler + refining with rrvgo</td>
     <td>2 hrs</td>
   </tr>
   <tr>
