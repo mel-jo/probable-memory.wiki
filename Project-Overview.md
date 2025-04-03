@@ -109,14 +109,14 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td rowspan="4">10th April, 2025</td>
     <td>DNA reads mapping to the assemblies for polishing</td>
     <td>Incomplete</td>
-    <td>Pre-processed DNA short reads</td>
+    <td>Pre-processed DNA short reads + Rough genome assemblies</td>
     <td>BWA</td>
     <td>3 hrs</td>
   </tr>
   <tr>
     <td>Assembly polishing</td>
     <td>Incomplete</td>
-    <td>Rough genome assemblies + Pre-processed DNA short reads</td>
+    <td>Mapped DNA short reads onto genome assemblies</td>
     <td>Pilon</td>
     <td>1 hr</td>
   </tr>
@@ -252,13 +252,15 @@ This is the way all the data and results would be managed in UPPMAX. Each folder
 project/
 ├── data/
 │   ├── raw_data/           (has symbolic links to the raw data files in project folder)
-│   ├── trimmed/            (preprocessed reads)
+│   ├── preprocessed_data/  (preprocessed reads)
 ├── analyses_results/       (all log files, outputs and intermediate files)
 │   ├── assemblies/         (final genome assemblies)
+│       ├── mapping/
 │   ├── annotations/        (GFF/GBK from Prokka, eggNOG-mapper)
 │   ├── snp/                (VCF files from SNP analysis using BCFtools)
 │   ├── rna_counts/         (read count matrices from featureCounts)
 │   ├── de_results/         (DESeq2 output tables)
+│       ├── mapping/
 │   ├── gene_enrichment/    (clusterProfiler and rrvgo results)
 │   ├── metabolic_maps/     (any reconstructions)
 │   ├── synteny/            (MUMmerplot + ACT outputs)
@@ -271,9 +273,9 @@ project/
 │   ├── assembly/
 │   ├── mapping/
 │   ├── annotations/
-│   ├── DE_analysis/
+│   ├── de_analysis/
 │   ├── synteny/
-│   ├── extra_analyses/
-├── metadata/
-    ├── sample_info.csv
+│   ├── metabolic_map/
+│   ├── snp/
+│   ├── plasmid_eval/
 ```
