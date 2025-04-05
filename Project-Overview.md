@@ -71,7 +71,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   <tr>
     <td rowspan="2">5th April, 2025</td>
     <td>Pre-processing of Long Reads</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Nanopore (DNA Long Reads)</td>
     <td>Nanoplot + Canu</td>
     <td>12 hrs</td>
