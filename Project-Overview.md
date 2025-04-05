@@ -78,7 +78,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   </tr>
   <tr>
     <td>Pre-processing of Short Reads</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Illumina (DNA and RNA short reads)</td>
     <td>FastQC + Trimmomatic</td>
     <td>2 hrs</td>
