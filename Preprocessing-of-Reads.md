@@ -136,5 +136,6 @@ After Canu correction, all three long reads showed clear improvement in read qua
 
 # DNA and RNA Short Reads
 ## Tools used in this step
-* [Nanoplot](https://github.com/wdecoster/NanoPlot) : This tool is used to visualize and assess the quality of long reads sequenced from (mostly) Oxford Nanopore instruments. 
-* [Canu](https://canu.readthedocs.io/en/latest/) : Canu is a genome assembler designed and optimized for high noise long read data from Nanopore and PacBio instruments. 
+* [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) : This tool is used to visualize and assess the quality of long reads sequenced from (mostly) Oxford Nanopore instruments. 
+* [Trimmomatic](http://www.usadellab.org/cms/index.php?page=trimmomatic) : Canu is a genome assembler designed and optimized for high noise long read data from Nanopore and PacBio instruments. 
+* [MultiQC](https://github.com/MultiQC/MultiQC) : Canu is a genome assembler designed and optimized for high noise long read data from Nanopore and PacBio instruments.
