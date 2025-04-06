@@ -47,7 +47,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
 </table>
 
 ## Project Pipeline
-![GA_proj_pipeline](https://github.com/user-attachments/assets/43753745-8b3f-46a4-84c8-7535b1831d87)
+![GA_proj_pipeline (11)](https://github.com/user-attachments/assets/c887dbea-04d2-4e7d-9795-48c1af188ab8)
 
 ## Timeframe
 
@@ -80,7 +80,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>Pre-processing of Short Reads</td>
     <td>Complete</td>
     <td>Illumina (DNA and RNA short reads)</td>
-    <td>FastQC + Trimmomatic</td>
+    <td>FastQC + Trimmomatic + MultiQC</td>
     <td>2 hrs</td>
   </tr>
   <tr>
