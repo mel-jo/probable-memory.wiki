@@ -86,14 +86,14 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   <tr>
     <td rowspan="2">8th April, 2025</td>
     <td>Genome Assembly with corrected Long reads</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Pre-processed DNA long reads</td>
     <td>Flye</td>
     <td>6 hrs</td>
   </tr>
   <tr>
     <td>Genome Assembly with normal Long reads</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>DNA long reads</td>
     <td>Flye</td>
     <td>6 hrs</td>
