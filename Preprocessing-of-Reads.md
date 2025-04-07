@@ -287,23 +287,103 @@ module load FastQC
 module load MultiQC
 
 #qc for DNA short reads
-fastqc /home/melvi/project/data/raw_data/DNA_short_reads/*.fastq.gz -o /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc --threads 4
+fastqc /home/melvi/project/data/raw_data/DNA_short_reads/*.fastq.gz \
+-o /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc --threads 4
 
 #qc for RNA short reads
-fastqc /home/melvi/project/data/raw_data/RNA_short_reads/*.fastq.gz -o /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc --threads 4
+fastqc /home/melvi/project/data/raw_data/RNA_short_reads/*.fastq.gz \
+-o /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc --threads 4
 
 #aggregating with multiqc
-multiqc /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc -o /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc/multiqc_report
+multiqc /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc \
+-o /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc/multiqc_report
 
-multiqc /home/melvi/project/analyses_results/preprocess/rna_shortreads/init_qc -o /home/melvi/project/analyses_results/preprocess/rna_shortreads/init_qc/multiqc_report
+multiqc /home/melvi/project/analyses_results/preprocess/rna_shortreads/init_qc -o \
+/home/melvi/project/analyses_results/preprocess/rna_shortreads/init_qc/multiqc_report
 ```
 
 A quick view into the generated MultiQC reports `multiqc_report.html` gives the following insights about the reads:
 * In the RNA short reads, there is no residual adapter sequences in the reads. But on the contrary, there is some % of residual sequences in the reverse strands of DNA short reads. 
 
-![image](https://github.com/user-attachments/assets/25928e50-e4d4-438b-bf16-824146bad4ea)
+![image](https://github.com/user-attachments/assets/27747b24-a523-44cb-95e8-d3b754161d6f)
 
-*In DNA shorts reads, the quality of the reads drops off towards the end. But it is quite evidently worse in the reverse strands, than in the forward strands of the reads. This is basically expected due to the way Illumina sequencing works, as the reverse strand is sequenced after forward strand by which point the fluorescent signal is weaker, background noise is higher, and reagents are more depleted. These problems cumulatively cause a drop off in quality in comparison to forward strands. 
+* In DNA shorts reads, the quality of the reads drops off towards the end. But it is quite evidently worse in the reverse strands, than in the forward strands of the reads. This is basically expected due to the way Illumina sequencing works, as the reverse strand is sequenced after forward strand by which point the fluorescent signal is weaker, background noise is higher, and reagents are more depleted. These problems cumulatively cause a drop off in quality in comparison to forward strands. 
 
-![image](https://github.com/user-attachments/assets/640a982c-55ae-44ad-ab2a-ca75e262b9d2)
+![image](https://github.com/user-attachments/assets/520f3567-51d7-4555-a2da-a82a1ee2bba9)
+![image](https://github.com/user-attachments/assets/083c44d0-0ac2-45b6-8770-2e9bc9a9e1a2)
+
+* But in contrast, in RNA short reads the quality is consistent across the entire lengths of those reads. 
+
+![image](https://github.com/user-attachments/assets/185fa080-378e-456f-b1bb-29cbdda21a85)
+![image](https://github.com/user-attachments/assets/ae535e13-2214-4a0a-807d-ec8009c423cb)
+
+Based on these results, pre-processing will be only done on the DNA short reads to rectify the issues.
+
+### Pre-processing of DNA short reads
+
+Moving ahead with preprocessing those DNA short reads, Trimmomatic is used. 
+
+```
+module load bioinfo-tools
+module load trimmomatic
+
+# Paths
+IN_DIR="/proj/uppmax2025-3-3/Genome_Analysis/2_Beganovic_2023/DNA_reads/short_reads"
+OUT_DIR="/proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/DNA_short_reads"
+ADAPTERS="$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa"
+
+# Loop through read pairs
+for R1 in ${IN_DIR}/*_1.fastq.gz
+do
+    SAMPLE=$(basename ${R1} _1.fastq.gz)
+    R2=${IN_DIR}/${SAMPLE}_2.fastq.gz
+
+    echo "Processing $SAMPLE..."
+
+    trimmomatic PE -threads 8 -phred33 \
+      $R1 $R2 \
+      ${OUT_DIR}/${SAMPLE}_1_paired.fastq.gz ${OUT_DIR}/${SAMPLE}_1_unpaired.fastq.gz \
+      ${OUT_DIR}/${SAMPLE}_2_paired.fastq.gz ${OUT_DIR}/${SAMPLE}_2_unpaired.fastq.gz \
+      ILLUMINACLIP:${ADAPTERS}:2:30:10 \
+      SLIDINGWINDOW:4:20 MINLEN:50
+done
+```
+
+| Flag used                          | Reason                                                        |
+|------------------------------------|---------------------------------------------------------------|
+| `ILLUMINACLIP:TruSeq3-PE.fa:2:30:10` | Detects and removes adapter contamination                     |
+| `SLIDINGWINDOW:4:20`                 | Trims when average quality in a 4-base window drops below Q20 |
+| `MINLEN:50`                          | Discards reads shorter than 50 bp after trimming              |
+| `-phred33`                           | Assumes standard Illumina quality encoding                    |
+
+
+### QC of DNA short reads after trimming
+
+The same approach of FastQC + MultiQC is used to evaluate these processed reads. 
+
+```
+#loading the necessary modules
+module load bioinfo-tools
+module load FastQC
+module load MultiQC
+
+#qc for processed DNA short reads
+fastqc /proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/DNA_short_reads/*.fastq.gz \
+-o /home/melvi/project/analyses_results/preprocess/dna_shortreads/after_qc --threads 8
+
+#aggregating with multiqc
+multiqc /home/melvi/project/analyses_results/preprocess/dna_shortreads/after_qc \
+-o /home/melvi/project/analyses_results/preprocess/dna_shortreads/after_qc/multiqc_report
+```
+Looking at the output MultiQC report `multiqc_report.html`, it looks like the problems noticed in these short reads have been resolved.
+* The quality of the reads, mainly the reverse strands have been improved drastically.
+
+![image](https://github.com/user-attachments/assets/d669e592-8421-4240-bf63-cef436c93063)
+![image](https://github.com/user-attachments/assets/5af0c40e-a3a8-4505-b4fb-111652d0432d)
+
+* There was no residual adapter sequences found in the short reads. 
+
+## Output files from this step
+`fastq.gz` of the processed DNA short reads and raw RNA short reads. 
+
 
