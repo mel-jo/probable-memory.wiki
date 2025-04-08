@@ -21,17 +21,13 @@ Nanoplot is used to quality check the long reads before using Canu for correctio
 module load bioinfo-tools
 module load NanoPlot
 
-#for read SRR24413066
-NanoPlot --fastq /home/melvi/project/data/raw_data/long_reads/SRR24413066.fastq.gz \
--o /home/melvi/project/analyses_results/preprocess/dna_longreads/SRR24413066/init_qc 
+# iterate through the reads and generate NanoPlot reports
 
-#for read SRR24413072
-NanoPlot --fastq /home/melvi/project/data/raw_data/long_reads/SRR24413072.fastq.gz \
--o /home/melvi/project/analyses_results/preprocess/dna_longreads/SRR24413072/init_qc 
-
-#for read SRR24413081
-NanoPlot --fastq /home/melvi/project/data/raw_data/long_reads/SRR24413081.fastq.gz \
--o /home/melvi/project/analyses_results/preprocess/dna_longreads/SRR24413081/init_qc 
+for sample in SRR24413066 SRR24413072 SRR24413081
+do
+   NanoPlot --fastq /home/melvi/project/data/raw_data/long_reads/${sample}.fastq.gz \
+   -o /home/melvi/project/analyses_results/preprocess/dna_longreads/${sample}/init_qc
+done
 ``` 
 The resulting output file `NanoPlot-report.html` has the information required to interpret the quality of these reads, along with a number of plots to study. One plot of importance to just analyze the quality of reads we are starting with is by seeing the Read lengths vs Average read quality KDE plot.
 
@@ -62,36 +58,20 @@ module load bioinfo-tools
 module load canu
 
 #genome size is picked by roughly estimating it from a collection of S. rimosus genome assemblies at NCBI
+#iterating through each read to do correction
 
-#for read SRR24413066
-INPUT=/home/melvi/project/data/raw_data/long_reads/SRR24413066.fastq.gz
-OUTDIR=/proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/SRR24413066
-canu \
-  -correct \
-  -p SRR24413081 \
-  -d "$OUTDIR" \
-  genomeSize=9.6m \
-  -nanopore-raw "$INPUT"
+for sample in SRR24413066 SRR24413072 SRR24413081
+do
+  INPUT=/home/melvi/project/data/raw_data/long_reads/${sample}.fastq.gz
+  OUTDIR=/proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/${sample}
 
-#for read SRR24413072
-INPUT=/home/melvi/project/data/raw_data/long_reads/SRR24413072.fastq.gz
-OUTDIR=/proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/SRR24413072
-canu \
-  -correct \
-  -p SRR24413081 \
-  -d "$OUTDIR" \
-  genomeSize=9.6m \
-  -nanopore-raw "$INPUT"
-
-#for read SRR24413081
-INPUT=/home/melvi/project/data/raw_data/long_reads/SRR24413081.fastq.gz
-OUTDIR=/proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/SRR24413081
-canu \
-  -correct \
-  -p SRR24413081 \
-  -d "$OUTDIR" \
-  genomeSize=9.6m \
-  -nanopore-raw "$INPUT"
+  canu \
+    -correct \
+    -p ${sample} \
+    -d "$OUTDIR" \
+    genomeSize=9.6m \
+    -nanopore-raw "$INPUT"
+done
 ```
 
 The output corrected long read files are in the form of `fasta.gz`, which can now be evaluated using NanoPlot. 
@@ -103,19 +83,13 @@ The corrected long reads can be evaluated using NanoPlot again.
 ```
 #loading the necessary modules
 module load bioinfo-tools
-module load NanoPlot
+module load NanoPlot 
 
-#for read SRR24413066
-NanoPlot --fastq /proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/SRR24413066/SRR24413066.correctedReads.fasta.gz \
--o /home/melvi/project/analyses_results/preprocess/dna_longreads/SRR24413066/after_qc 
-
-#for read SRR24413072
-NanoPlot --fastq /proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/SRR24413072/SRR24413072.correctedReads.fasta.gz \
--o /home/melvi/project/analyses_results/preprocess/dna_longreads/SRR24413072/after_qc  
-
-#for read SRR24413081
-NanoPlot --fastq /proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/SRR24413081/SRR24413081.correctedReads.fasta.gz \
--o /home/melvi/project/analyses_results/preprocess/dna_longreads/SRR24413081/after_qc  
+for sample in SRR24413066 SRR24413072 SRR24413081
+do
+  NanoPlot --fastq /proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/${sample}/${sample}.correctedReads.fasta.gz \
+  -o /home/melvi/project/analyses_results/preprocess/dna_longreads/${sample}/after_qc
+done
 ``` 
 The output file `NanoPlot-report.html` from these reads will not be as informative as the reports from the raw long reads were, since all the quality scores are lost when the reads were corrected. Still we can compare the qualities between these reads before and after correction by comparing the raw statistics of the reads. 
 
@@ -327,18 +301,16 @@ Moving ahead with preprocessing those DNA short reads, Trimmomatic is used.
 module load bioinfo-tools
 module load trimmomatic
 
-# Paths
+#paths
 IN_DIR="/proj/uppmax2025-3-3/Genome_Analysis/2_Beganovic_2023/DNA_reads/short_reads"
 OUT_DIR="/proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/DNA_short_reads"
 ADAPTERS="$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa"
 
-# Loop through read pairs
+#loop through paired reads
 for R1 in ${IN_DIR}/*_1.fastq.gz
 do
     SAMPLE=$(basename ${R1} _1.fastq.gz)
     R2=${IN_DIR}/${SAMPLE}_2.fastq.gz
-
-    echo "Processing $SAMPLE..."
 
     trimmomatic PE -threads 8 -phred33 \
       $R1 $R2 \
