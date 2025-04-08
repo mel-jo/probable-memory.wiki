@@ -101,14 +101,14 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   <tr>
     <td rowspan="4">10th April, 2025</td>
     <td>DNA reads mapping to the assemblies for polishing</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Pre-processed DNA short reads + Rough genome assemblies</td>
     <td>BWA</td>
     <td>3 hrs</td>
   </tr>
   <tr>
     <td>Assembly polishing</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Mapped DNA short reads onto genome assemblies</td>
     <td>Pilon</td>
     <td>1 hr</td>
@@ -122,7 +122,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   </tr>
   <tr>
     <td>Assembly evaluation</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Polished genome assemblies + Reference genome</td>
     <td>QUAST</td>
     <td>15 mins</td>
