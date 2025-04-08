@@ -47,3 +47,32 @@ In this step, the genome (and the plasmid) of all the three S. rimosus strains a
 
 ## The Process
 
+Using Flye, the DNA long reads are de nove assembled. Depending on the type of DNA long reads used, the flag `--nano-corr` or `--nano-raw` will be used. 
+
+```
+# load the necessary modules
+
+module load bioinfo-tools
+module load Flye
+
+# iterate through the list and assemble
+#genome size is picked by roughly estimating it from a collection of S. rimosus genome assemblies at NCBI
+
+for sample in SRR24413066 SRR24413072 SRR24413081
+do
+
+# for corrected reads
+
+  flye --nano-corr /proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/DNA_long_reads/${sample}/${sample}.correctedReads.fasta.gz \
+       --out-dir /proj/uppmax2025-3-3/nobackup/work/melvi/assembly/processed/${sample} \
+       --genome-size 9.6m \
+       --threads 8
+
+# for raw reads
+
+  flye --nano-raw /proj/uppmax2025-3-3/Genome_Analysis/2_Beganovic_2023/DNA_reads/${sample}.fastq.gz \
+       --out-dir /proj/uppmax2025-3-3/nobackup/work/melvi/assembly/raw/${sample} \
+       --genome-size 9.6m \
+       --threads 8
+done 
+```
