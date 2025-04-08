@@ -317,7 +317,7 @@ do
       ${OUT_DIR}/${SAMPLE}_1_paired.fastq.gz ${OUT_DIR}/${SAMPLE}_1_unpaired.fastq.gz \
       ${OUT_DIR}/${SAMPLE}_2_paired.fastq.gz ${OUT_DIR}/${SAMPLE}_2_unpaired.fastq.gz \
       ILLUMINACLIP:${ADAPTERS}:2:30:10 \
-      SLIDINGWINDOW:4:20 MINLEN:50
+      SLIDINGWINDOW:4:20 MINLEN:150
 done
 ```
 
