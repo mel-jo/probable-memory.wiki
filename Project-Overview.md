@@ -81,7 +81,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>Complete</td>
     <td>Illumina (DNA and RNA short reads)</td>
     <td>FastQC + Trimmomatic + MultiQC</td>
-    <td>2 hrs</td>
+    <td>1 hr</td>
   </tr>
   <tr>
     <td rowspan="2">8th April, 2025</td>
@@ -104,7 +104,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>Complete</td>
     <td>Pre-processed DNA short reads + Rough genome assemblies</td>
     <td>BWA</td>
-    <td>3 hrs</td>
+    <td>2 hrs</td>
   </tr>
   <tr>
     <td>Assembly polishing</td>
