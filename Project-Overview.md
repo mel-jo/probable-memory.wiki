@@ -115,7 +115,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   </tr>
   <tr>
     <td>Short reads assembly</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Pre-processed DNA short reads</td>
     <td>SPADES</td>
     <td>6 hrs</td>
