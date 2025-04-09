@@ -150,3 +150,51 @@ samtools index aligned_reads_sorted.bam
   </tr>
 </table>
 
+`.bam` and `.bam.bai` files generated from mapping.
+
+<table>
+  <tr>
+    <th>Strain</th>
+    <th>Files</th>
+  </tr>
+  <tr>
+    <td rowspan="2">R7</td>
+    <td>aligned_reads_SRR24413072_sorted.bam</td>
+  </tr>
+  <tr>
+    <td>aligned_reads_SRR24413072_sorted.bam.bai</td>
+  </tr>
+  <tr>
+    <td rowspan="2">HP126</td>
+    <td>aligned_reads_SRR24413066_sorted.bam</td>
+  </tr>
+  <tr>
+    <td>aligned_reads_SRR24413066_sorted.bam.bai</td>
+  </tr>
+  <tr>
+    <td rowspan="2">DV3</td>
+    <td>aligned_reads_SRR24413081_sorted.bam</td>
+  </tr>
+  <tr>
+    <td>aligned_reads_SRR24413081_sorted.bam.bai</td>
+  </tr>
+</table>
+
+## The Process
+
+Pilon goes through the assembly and then the aligned reads in `.bam` file to scan for mismatches, low-confidence regions etc. If a lot of reads disagree with a specific position in the assembly, Pilon corrects it. 
+
+```
+module load bioinfo-tools
+module load pilon
+
+java -Xmx16G -jar $PILON_HOME/pilon.jar \
+  --genome assembly.fasta \
+  --frags aligned_reads_sorted.bam \
+  --output polished_assembly \
+  --threads 8
+```
+
+## Output in this step 
+
+`.fasta` file of the polished assemblies. 
