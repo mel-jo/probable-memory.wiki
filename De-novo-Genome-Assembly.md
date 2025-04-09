@@ -5,6 +5,7 @@ In this step, the genome (and the plasmid) of all the three S. rimosus strains a
 ## Tools used in this step
 
 * [Flye](https://github.com/mikolmogorov/Flye/tree/flye) : Flye is an efficient de novo genome assembler, optimized to work with noisier DNA long reads.
+* [Bandage](https://github.com/rrwick/Bandage/wiki) : It’s a GUI-based tool which can be used to visualize assembly graphs.
 
 ## Input for this step
 
@@ -76,3 +77,13 @@ do
        --threads 8
 done 
 ```
+
+## Output files from this step
+
+After assembly is done, there are a lot of files generated. The main files of interest are :
+
+| File               | Description                                                                                |
+|--------------------|--------------------------------------------------------------------------------------------|
+| assembly.fasta     | Final raw assembled contigs                                                                |
+| assembly_info.txt  | Contains the data about all the assembled contigs like length, coverage, circularity etc., |
+| assembly_graph.gfa | Graph-based representation of the assembly                                                 |
