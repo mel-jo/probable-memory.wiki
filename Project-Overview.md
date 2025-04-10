@@ -47,7 +47,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
 </table>
 
 ## Project Pipeline
-![GA_proj_pipeline (11)](https://github.com/user-attachments/assets/c887dbea-04d2-4e7d-9795-48c1af188ab8)
+![GA_proj_pipeline (11)](https://github.com/user-attachments/assets/880dc8d3-753b-4b69-83a3-779fc4e7b834)
 
 ## Timeframe
 
@@ -147,7 +147,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>RNA reads mapping for DE analysis</td>
     <td>Incomplete</td>
     <td>Annotated genome assemblies + Pre-processed RNA short reads</td>
-    <td>BWA</td>
+    <td>STAR</td>
     <td>4 hrs</td>
   </tr>
   <tr>
