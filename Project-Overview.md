@@ -47,7 +47,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
 </table>
 
 ## Project Pipeline
-![GA_proj_pipeline (11)](https://github.com/user-attachments/assets/880dc8d3-753b-4b69-83a3-779fc4e7b834)
+![GA_proj_pipeline (12)](https://github.com/user-attachments/assets/a5760307-77b5-4670-ba89-42d0f19b8b95)
 
 ## Timeframe
 
@@ -99,7 +99,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>6 hrs</td>
   </tr>
   <tr>
-    <td rowspan="4">10th April, 2025</td>
+    <td rowspan="3">10th April, 2025</td>
     <td>DNA reads mapping to the assemblies for polishing</td>
     <td>Complete</td>
     <td>Pre-processed DNA short reads + Rough genome assemblies</td>
@@ -114,13 +114,6 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>1 hr</td>
   </tr>
   <tr>
-    <td>Short reads assembly</td>
-    <td>Complete</td>
-    <td>Pre-processed DNA short reads</td>
-    <td>SPADES</td>
-    <td>6 hrs</td>
-  </tr>
-  <tr>
     <td>Assembly evaluation</td>
     <td>Complete</td>
     <td>Polished genome assemblies + Reference genome</td>
@@ -131,7 +124,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td rowspan="1">15th April, 2025</td>
     <td>Genome annotation</td>
     <td>Incomplete</td>
-    <td>Best genome assembly + reference annotation from NCBI assembly database</td>
+    <td>Genome assembly + reference annotation from NCBI assembly database</td>
     <td>PROKKA + eggnog-mapper</td>
     <td>2 days</td>
   </tr>
@@ -139,7 +132,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td rowspan="2">22nd April, 2025</td>
     <td>Mutant DNA short reads mapping to the wild-type assembly for SNP analysis</td>
     <td>Incomplete</td>
-    <td>Best wild-type genome assembly + Pre-processed mutant DNA short reads</td>
+    <td>Wild-type genome assembly + Pre-processed mutant DNA short reads</td>
     <td>BWA</td>
     <td>1 hr</td>
   </tr>
