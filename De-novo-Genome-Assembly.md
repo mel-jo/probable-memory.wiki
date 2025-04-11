@@ -76,6 +76,42 @@ After assembly is done, there are a lot of files generated. The main files of in
 
 ## De novo assembly with Canu
 
+Canu, works in three stages with each stage independent of each other and can be done individually on the reads at any time. The stages are correction, trimming and assembly. For information about the correction step, refer [here](https://github.com/mel-jo/probable-memory/wiki/Preprocessing-of-Reads#correction-of-the-reads). In trimming, Canu checks if parts of a read are well-supported by overlaps. Some parts of the reads may not be supported as the regions could be chimeric, adapters or low-quality tails. The reads are basically trimmed down to their more confident regions. 
+
+When it comes to assembly, Canu makes an overlap graph where each read is a node and the overlaps are the edges. Then a "best overlap" approach is used where for each read's end, it finds the longest and most reliable overlap to another read. This builds paths through the graph to make contigs, whilst carefully avoiding false connections especially from repeats or very similar regions by checking for overlap error rates.
+
+Finally, Canu outputs both contigs and an assembly graph (in GFA format), which can help visualize unresolved parts or complex regions.
 
 Reference: Koren, S., Walenz, B.P., Berlin, K. et al. Canu: scalable and accurate long-read assembly via adaptive k-mer weighting and repeat separation. Genome Res 27, 722-736 (2017). https://doi.org/10.1101/gr.215087.116 
 
+### The Process
+
+Since the DNA long reads are already corrected using Canu, that step is skipped and the reads are subjected to trimming and assembly. 
+
+```
+#loading the modules
+module load bioinfo-tools
+module load canu
+
+#since canu cannot work on compressed files directly when the input is going to be corrected long reads,
+#the files are going to be copied to a scratch space, uncompressed and then passed into canu.
+#the output can be copied back to a necessary directory
+
+cd $SNIC_TMP
+cp corrected_read/correctedReads.fasta.gz ./corrected.fasta.gz
+gunzip corrected.fasta.gz
+
+canu \
+ -p canu_assembly \
+ -d canu_out/ \
+ genomeSize=9.6m \
+ -nanopore-corrected corrected.fasta \
+ useGrid=false \
+ maxThreads=4
+
+cp -r canu_out/ assemblies/canu/
+```
+
+`-nanopore-corrected` flag needs to be used here to tell Canu that the input DNA long reads have already been corrected. 
+
+### Output files from this step
