@@ -21,13 +21,11 @@ Nanoplot is used to quality check the long reads before using Canu for correctio
 module load bioinfo-tools
 module load NanoPlot
 
-# iterate through the reads and generate NanoPlot reports
+# generate NanoPlot reports
 
-for sample in SRR24413066 SRR24413072 SRR24413081
-do
-   NanoPlot --fastq /home/melvi/project/data/raw_data/long_reads/${sample}.fastq.gz \
-   -o /home/melvi/project/analyses_results/preprocess/dna_longreads/${sample}/init_qc
-done
+NanoPlot --fastq long_reads.fastq.gz \
+-o init_qc/
+
 ``` 
 The resulting output file `NanoPlot-report.html` has the information required to interpret the quality of these reads, along with a number of plots to study. One plot of importance to just analyze the quality of reads we are starting with is by seeing the Read lengths vs Average read quality KDE plot.
 
@@ -60,20 +58,12 @@ module load bioinfo-tools
 module load canu
 
 #genome size is picked by roughly estimating it from a collection of S. rimosus genome assemblies at NCBI
-#iterating through each read to do correction
-
-for sample in SRR24413066 SRR24413072 SRR24413081
-do
-  INPUT=/home/melvi/project/data/raw_data/long_reads/${sample}.fastq.gz
-  OUTDIR=/proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/${sample}
-
-  canu \
+canu \
     -correct \
-    -p ${sample} \
-    -d "$OUTDIR" \
+    -p corrected_reads \
+    -d corrected_read/ \
     genomeSize=9.6m \
-    -nanopore-raw "$INPUT"
-done
+    -nanopore-raw long_reads.fastq.gz
 ```
 
 The output corrected long read files are in the form of `fasta.gz`, which can now be evaluated using NanoPlot. 
@@ -87,11 +77,8 @@ The corrected long reads can be evaluated using NanoPlot again.
 module load bioinfo-tools
 module load NanoPlot 
 
-for sample in SRR24413066 SRR24413072 SRR24413081
-do
-  NanoPlot --fastq /proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/${sample}/${sample}.correctedReads.fasta.gz \
-  -o /home/melvi/project/analyses_results/preprocess/dna_longreads/${sample}/after_qc
-done
+NanoPlot --fastq correctedReads.fasta.gz \
+-o after_qc/
 ``` 
 The output file `NanoPlot-report.html` from these reads will not be as informative as the reports from the raw long reads were, since all the quality scores are lost when the reads were corrected. Still we can compare the qualities between these reads before and after correction by comparing the raw statistics of the reads. 
 
@@ -263,19 +250,19 @@ module load FastQC
 module load MultiQC
 
 #qc for DNA short reads
-fastqc /home/melvi/project/data/raw_data/DNA_short_reads/*.fastq.gz \
--o /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc --threads 4
+fastqc DNA_short_reads/*.fastq.gz \
+-o dna_shortreads/init_qc/ --threads 2
 
 #qc for RNA short reads
-fastqc /home/melvi/project/data/raw_data/RNA_short_reads/*.fastq.gz \
--o /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc --threads 4
+fastqc RNA_short_reads/*.fastq.gz \
+-o rna_shortreads/init_qc/ --threads 2
 
 #aggregating with multiqc
-multiqc /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc \
--o /home/melvi/project/analyses_results/preprocess/dna_shortreads/init_qc/multiqc_report
+multiqc dna_shortreads/init_qc \
+-o dna_shortreads/init_qc/multiqc_report
 
-multiqc /home/melvi/project/analyses_results/preprocess/rna_shortreads/init_qc -o \
-/home/melvi/project/analyses_results/preprocess/rna_shortreads/init_qc/multiqc_report
+multiqc rna_shortreads/init_qc \
+-o rna_shortreads/init_qc/multiqc_report
 ```
 
 A quick view into the generated MultiQC reports `multiqc_report.html` gives the following insights about the reads:
@@ -304,8 +291,8 @@ module load bioinfo-tools
 module load trimmomatic
 
 #paths
-IN_DIR="/proj/uppmax2025-3-3/Genome_Analysis/2_Beganovic_2023/DNA_reads/short_reads"
-OUT_DIR="/proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/DNA_short_reads"
+IN_DIR="DNA_short_reads/"
+OUT_DIR="processed_reads/DNA_short_reads"
 ADAPTERS="$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa"
 
 #loop through paired reads
@@ -314,7 +301,7 @@ do
     SAMPLE=$(basename ${R1} _1.fastq.gz)
     R2=${IN_DIR}/${SAMPLE}_2.fastq.gz
 
-    trimmomatic PE -threads 8 -phred33 \
+    trimmomatic PE -threads 4 -phred33 \
       $R1 $R2 \
       ${OUT_DIR}/${SAMPLE}_1_paired.fastq.gz ${OUT_DIR}/${SAMPLE}_1_unpaired.fastq.gz \
       ${OUT_DIR}/${SAMPLE}_2_paired.fastq.gz ${OUT_DIR}/${SAMPLE}_2_unpaired.fastq.gz \
@@ -342,12 +329,12 @@ module load FastQC
 module load MultiQC
 
 #qc for processed DNA short reads
-fastqc /proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/DNA_short_reads/*.fastq.gz \
--o /home/melvi/project/analyses_results/preprocess/dna_shortreads/after_qc --threads 8
+fastqc processed_reads/DNA_short_reads/*.fastq.gz \
+-o dna_shortreads/after_qc --threads 2
 
 #aggregating with multiqc
-multiqc /home/melvi/project/analyses_results/preprocess/dna_shortreads/after_qc \
--o /home/melvi/project/analyses_results/preprocess/dna_shortreads/after_qc/multiqc_report
+multiqc dna_shortreads/after_qc \
+-o /dna_shortreads/after_qc/multiqc_report
 ```
 Looking at the output MultiQC report `multiqc_report.html`, it looks like the problems noticed in these short reads have been resolved.
 * The quality of the reads, mainly the reverse strands have been improved drastically.
@@ -365,8 +352,8 @@ Trimmomatic is run again on these RNA short read with only the `MINLEN:35` flag 
 module load bioinfo-tools
 module load trimmomatic
 
-INPUT_DIR="/home/melvi/project/data/raw_data/RNA_short_reads"
-OUTPUT_DIR="/proj/uppmax2025-3-3/nobackup/work/melvi/data/processed_reads/RNA_short_reads"
+INPUT_DIR="RNA_short_reads/"
+OUTPUT_DIR="processed_reads/RNA_short_reads/"
 
 for file1 in "$INPUT_DIR"/*_1.fastq.gz; do
     sample=$(basename "$file1" _1.fastq.gz)
