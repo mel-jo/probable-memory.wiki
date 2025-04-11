@@ -9,72 +9,44 @@ Assembly polishing is done to correct any errors left in the assembly by using D
 
 ## Input for this step 
 
-`.fasta` files of the assemblies generated from Flye
+`.fasta` files of the assemblies generated from Flye and `.fastq.gz` files of the processed DNA short reads.
 
 <table>
-  <tr>
-    <th>Strain</th>
-    <th>File</th>
-    <th>Description</th>
-  <tr>
-    <td rowspan="2">R7</td>
-    <td>SRR24413072_raw_assembly.fasta</td>
-    <td>Assembly made from raw DNA long reads</td>
-  </tr>
-  <tr>
-    <td>SRR24413072_processed_assembly.fasta</td>
-    <td>Assembly made from Canu corrected DNA long reads</td>
-  </tr>
-  </tr>
-  <tr>
-    <td rowspan="2">HP126</td>
-    <td>SRR24413066_raw_assembly.fasta</td>
-    <td>Assembly made from raw DNA long reads</td>
-  </tr>
-  <tr>
-    <td>SRR24413066_processed_assembly.fasta</td>
-    <td>Assembly made from Canu corrected DNA long reads</td>
-  </tr>
-  <tr>
-    <td rowspan="2">DV3</td>
-    <td>SRR24413081_raw_assembly.fasta</td>
-    <td>Assembly made from raw DNA long reads</td>
-  </tr>
-  <tr>
-    <td>SRR24413081_processed_assembly.fasta</td>
-    <td>Assembly made from Canu corrected DNA long reads</td>
-  </tr>
+  <thead>
+    <tr>
+      <th>Strain</th>
+      <th>Flye assembly file</th>
+      <th>Processed DNA short reads file</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="2">R7</td>
+      <td rowspan="2">SRR24413072_processed_assembly.fasta</td>
+      <td>SRR24413071_1_paired.fastq.gz</td>
+    </tr>
+    <tr>
+      <td>SRR24413071_2_paired.fastq.gz</td>
+    </tr>
+    <tr>
+      <td rowspan="2">HP126</td>
+      <td rowspan="2">SRR24413066_processed_assembly.fasta</td>
+      <td>SRR24413065_1_paired.fastq.gz</td>
+    </tr>
+    <tr>
+      <td>SRR24413065_2_paired.fastq.gz</td>
+    </tr>
+    <tr>
+      <td rowspan="2">DV3</td>
+      <td rowspan="2">SRR24413081_processed_assembly.fasta</td>
+      <td>SRR24413080_1_paired.fastq.gz</td>
+    </tr>
+    <tr>
+      <td>SRR24413080_2_paired.fastq.gz</td>
+    </tr>
+  </tbody>
 </table>
 
-`.fastq.gz` files of the processed DNA short reads.
-
-<table>
-  <tr>
-    <th>Strain</th>
-    <th>File</th>
-  </tr>
-  <tr>
-    <td rowspan="2">HP126</td>
-    <td>SRR24413065_1_paired.fastq.gz</td>
-  </tr>
-  <tr>
-    <td>SRR24413065_2_paired.fastq.gz</td>
-  </tr>
-  <tr>
-    <td rowspan="2">R7</td>
-    <td>SRR24413071_1_paired.fastq.gz</td>
-  </tr>
-  <tr>
-    <td>SRR24413071_2_paired.fastq.gz</td>
-  </tr>
-  <tr>
-    <td rowspan="2">DV3</td>
-    <td>SRR24413080_1_paired.fastq.gz</td>
-  </tr>
-  <tr>
-    <td>SRR24413080_2_paired.fastq.gz</td>
-  </tr>
-</table>
 
 ## The Process
 
@@ -113,72 +85,44 @@ samtools index aligned_reads_sorted.bam
 
 ## Input for this step 
 
-`.fasta` files of the assemblies generated from Flye
+`.fasta` files of the assemblies generated from Flye and, `.bam` and `.bam.bai` files generated from mapping.
 
 <table>
-  <tr>
-    <th>Strain</th>
-    <th>File</th>
-    <th>Description</th>
-  <tr>
-    <td rowspan="2">R7</td>
-    <td>SRR24413072_raw_assembly.fasta</td>
-    <td>Assembly made from raw DNA long reads</td>
-  </tr>
-  <tr>
-    <td>SRR24413072_processed_assembly.fasta</td>
-    <td>Assembly made from Canu corrected DNA long reads</td>
-  </tr>
-  </tr>
-  <tr>
-    <td rowspan="2">HP126</td>
-    <td>SRR24413066_raw_assembly.fasta</td>
-    <td>Assembly made from raw DNA long reads</td>
-  </tr>
-  <tr>
-    <td>SRR24413066_processed_assembly.fasta</td>
-    <td>Assembly made from Canu corrected DNA long reads</td>
-  </tr>
-  <tr>
-    <td rowspan="2">DV3</td>
-    <td>SRR24413081_raw_assembly.fasta</td>
-    <td>Assembly made from raw DNA long reads</td>
-  </tr>
-  <tr>
-    <td>SRR24413081_processed_assembly.fasta</td>
-    <td>Assembly made from Canu corrected DNA long reads</td>
-  </tr>
+  <thead>
+    <tr>
+      <th>Strain</th>
+      <th>Flye assembly file</th>
+      <th>Mapped index files</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="2">R7</td>
+      <td rowspan="2">SRR24413072_processed_assembly.fasta</td>
+      <td>aligned_reads_SRR24413072_sorted.bam</td>
+    </tr>
+    <tr>
+      <td>aligned_reads_SRR24413072_sorted.bam.bai</td>
+    </tr>
+    <tr>
+      <td rowspan="2">HP126</td>
+      <td rowspan="2">SRR24413066_processed_assembly.fasta</td>
+      <td>aligned_reads_SRR24413066_sorted.bam</td>
+    </tr>
+    <tr>
+      <td>aligned_reads_SRR24413066_sorted.bam.bai</td>
+    </tr>
+    <tr>
+      <td rowspan="2">DV3</td>
+      <td rowspan="2">SRR24413081_processed_assembly.fasta</td>
+      <td>aligned_reads_SRR24413081_sorted.bam</td>
+    </tr>
+    <tr>
+      <td>aligned_reads_SRR24413081_sorted.bam.bai</td>
+    </tr>
+  </tbody>
 </table>
 
-`.bam` and `.bam.bai` files generated from mapping.
-
-<table>
-  <tr>
-    <th>Strain</th>
-    <th>Files</th>
-  </tr>
-  <tr>
-    <td rowspan="2">R7</td>
-    <td>aligned_reads_SRR24413072_sorted.bam</td>
-  </tr>
-  <tr>
-    <td>aligned_reads_SRR24413072_sorted.bam.bai</td>
-  </tr>
-  <tr>
-    <td rowspan="2">HP126</td>
-    <td>aligned_reads_SRR24413066_sorted.bam</td>
-  </tr>
-  <tr>
-    <td>aligned_reads_SRR24413066_sorted.bam.bai</td>
-  </tr>
-  <tr>
-    <td rowspan="2">DV3</td>
-    <td>aligned_reads_SRR24413081_sorted.bam</td>
-  </tr>
-  <tr>
-    <td>aligned_reads_SRR24413081_sorted.bam.bai</td>
-  </tr>
-</table>
 
 ## The Process
 
