@@ -52,6 +52,8 @@ Whilst Canu is typically a genome assembler, in this step it is used for "correc
 * Consensus sequences are built based on the overlapping parts of the reads.
 * A corrected version of those reads is built based on these consensus reads. 
 
+Reference: Koren, S., Walenz, B.P., Berlin, K. et al. Canu: scalable and accurate long-read assembly via adaptive k-mer weighting and repeat separation. Genome Res 27, 722-736 (2017). https://doi.org/10.1101/gr.215087.116 
+
 ```
 #loading the necessary modules
 module load bioinfo-tools
