@@ -5,6 +5,7 @@ In this step, the genome (and the plasmid) of all the three S. rimosus strains a
 ## Tools used in this step
 
 * [Flye](https://github.com/mikolmogorov/Flye/tree/flye) : Flye is an efficient de novo genome assembler, optimized to work with noisier DNA long reads.
+* [Canu](https://canu.readthedocs.io/en/latest/) : Canu is a genome assembler designed and optimized for high noise long read data from Nanopore and PacBio instruments. 
 * [Bandage](https://github.com/rrwick/Bandage/wiki) : It’s a GUI-based tool which can be used to visualize assembly graphs. 
 
 ## Input for this step
@@ -17,7 +18,23 @@ In this step, the genome (and the plasmid) of all the three S. rimosus strains a
 | HP126      | SRR24413066.correctedReads.fasta.gz	 |
 | DV3        | SRR24413081.correctedReads.fasta.gz	 |
 
-## The Process
+## De novo assembly with Flye
+
+Instead of building contigs directly, Flye starts with generating rough, overlapping sequences from the raw DNA long reads which are called disjointigs. These disjointigs are then concatenated to construct a long synthetic draft genome. This is then aligned to itself to find repeat regions. Using this, a repeat graph is built which represents all genomic repeats. The original long reads are then mapped back to the graph to untangle and resolve two kinds of repeats:
+
+* Bridged repeats - Repeats which are spanned by atleast one long read
+* Unbridged repeats - Repeats not covered by any read; resolved using small differences between repeat copies (SNP/indels)
+
+After graph simplification and transversal, Flye gives out higly contiguous and accurate contigs. The one advantage, Flye holds over other assemblers is that there it skips inital read correction, making it substantially faster whilst still giving highly accurate assembly outputs.
+
+<img src="https://github.com/user-attachments/assets/f3b4482f-4bbb-4558-b578-7c4561fd09c6" width="1000">
+
+
+Figure reused with permission from [Kolmogorov et. al.,](https://doi.org/10.1038/s41587-019-0072-8)
+
+Reference: Kolmogorov, M., Yuan, J., Lin, Y. et al. Assembly of long, error-prone reads using repeat graphs. Nat Biotechnol 37, 540–546 (2019). https://doi.org/10.1038/s41587-019-0072-8
+
+### The Process
 
 Using Flye, the DNA long reads are de nove assembled. Depending on the type of DNA long reads used, the flag `--nano-corr` or `--nano-raw` will be used. 
 
@@ -47,7 +64,7 @@ Bandage image assembly_graph.gfa assembly_graph.png
 | HP126  | <img src="https://github.com/user-attachments/assets/dfcd5af5-c4ea-48eb-8abc-205fcac4a8bd" width="600"><br><sub><b>Contigs:</b><br>• <code>contig_1</code> – 6,969,382 bp (cov: 39, mult: 1)<br>• <code>contig_4</code> – 1,032,043 bp (cov: 40, mult: 1)<br>• <code>contig_3</code> – 550,818 bp (cov: 88, mult: 2)<br>• <code>contig_2</code> – 170,280 bp (cov: 62, mult: 1)</sub> |
 | DV3    | <img src="https://github.com/user-attachments/assets/34758d74-f12b-4256-96c2-117a9289804c" width="600"><br><sub><b>Contigs:</b><br>• <code>contig_1</code> – 6,973,577 bp (cov: 35, mult: 1)<br>• <code>contig_4</code> – 1,058,229 bp (cov: 73, mult: 2)<br>• <code>contig_3</code> – 550,795 bp (cov: 109, mult: 3, repeat)<br>• <code>contig_2</code> – 170,282 bp (cov: 45, mult: 1)</sub> |
 
-## Output files from this step
+### Output files from this step
 
 After assembly is done, there are a lot of files generated. The main files of interest are :
 
@@ -56,3 +73,9 @@ After assembly is done, there are a lot of files generated. The main files of in
 | assembly.fasta     | Final raw assembled contigs                                                                |
 | assembly_info.txt  | Contains the data about all the assembled contigs like length, coverage, circularity etc., |
 | assembly_graph.gfa | Graph-based representation of the assembly                                                 |
+
+## De novo assembly with Canu
+
+
+Reference: Koren, S., Walenz, B.P., Berlin, K. et al. Canu: scalable and accurate long-read assembly via adaptive k-mer weighting and repeat separation. Genome Res 27, 722-736 (2017). https://doi.org/10.1101/gr.215087.116 
+
