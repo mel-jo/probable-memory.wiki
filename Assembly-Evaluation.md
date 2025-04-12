@@ -54,5 +54,48 @@ All things considered, the Flye assembly is the better choice to proceed with fo
 
 ### HP126 strain
 
+| Metric                                | **Canu Assembly**              | **Flye Assembly**              |
+|--------------------------------------|--------------------------------|-------------------------------|
+| **Genome fraction (%)**              | 91.679                  | 90.726                        |
+| **Duplication ratio**                | 1                              | 1                             |
+| **Largest alignment**                | 8,578,855               | 6,973,408                     |
+| **Total aligned length**             | 8,819,142               | 8,727,420                     |
+| **# Misassemblies**                  | 0                              | 0                             |
+| **# mismatches per 100 kbp**         | 0.35                           | 0.25                     |
+| **# indels per 100 kbp**             | 1.53                           | 0.87                    |
+| **# contigs**                        | 3                        | 4                             |
+| **Largest contig**                   | 8,578,857               | 6,973,408                     |
+| **Total length**                     | 8,819,144                | 8,727,420                     |
 
+![image](https://github.com/user-attachments/assets/732c5389-ba84-4f78-bbaa-bfaa58509619) _Flye assembly - The plasmid region is poorly assembled whilst 0.5 Mbp of the genome is not assembled towards the end._
 
+![image](https://github.com/user-attachments/assets/e54c2927-1b2a-40fc-8160-bef1202d438c) _Canu assembly - Again the plasmid region is poorly assembled, although this assembly covers more regions than Flye assembly did, whilst also missing 0.5 Mbp of the genome although at the beginning._
+
+Here the assembly from Canu is better than Flye's. Canu's assembly is more contiguous with fewer contigs formed whilst also having the largest contig in size at 8.5 Mb compared to the 6.9 Mb contig from Flye. Both assemblies miss 0.5 Mb of the genome at different places, but the Canu assembly has captured more plasmid region than Flye did. Whilst Flye assembly has better base level accuracy with fewer mismatches and indels, these differences are relatively minor.
+
+### DV3 strain
+
+| Metric                                | **Canu Assembly**              | **Flye Assembly**              |
+|--------------------------------------|--------------------------------|-------------------------------|
+| **Genome fraction (%)**              | 81.001                    | 80.56                         |
+| **Duplication ratio**                | 1                              | 1.003                         |
+| **Largest alignment**                | 8,035,839                  | 6,977,687                     |
+| **Total aligned length**             | 8,779,469                 | 8,757,914                     |
+| **# Misassemblies**                  | 0                              | 0                             |
+| **# mismatches per 100 kbp**         | 0.32                           | 0.27                      |
+| **# indels per 100 kbp**             | 1.5                            | 1.5                           |
+| **# contigs**                        | 3                          | 4                             |
+| **Largest contig**                   | 8,035,839                  | 6,977,687                     |
+| **Total length**                     | 8,779,473                  | 8,757,915                     |
+
+![image](https://github.com/user-attachments/assets/74010c39-75b9-4dd9-b10f-5875376e2c2b)
+_Flye assembly - Unlike with HP126, in this assembly the plasmid regions are fully covered. But in return, the genomic regions are poorly assembled._
+
+![image](https://github.com/user-attachments/assets/3e839f49-78f4-426f-98c0-325ea1bb219b)
+_Canu assembly - Here, the plasmid region takes a hit but more genomic region is covered._
+
+Out of the three strains, the assembly for this strain is the worst with only 80% of the genome being covered. But out of these assemblies, Canu's assembly is marginally better here. Canu assembled the genome into fewer contigs and produced a substantially larger contig (8 Mbp vs 6.9 Mbp), indicating better assembly contiguity. Both assemblies are free of misassemblies and have the same indel rate, though Flye has slightly fewer mismatches and a slightly higher duplication ratio. The decision purely falls based on what needs to be prioritized, the genome region or the plasmid region. 
+
+## Output for this step
+
+`report.html` which has all the necessary information to know about the assemblies and `icarus.html` for seeing the assembly alignment to a reference. 
