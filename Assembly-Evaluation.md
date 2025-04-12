@@ -13,45 +13,33 @@
     <th>Description</th>
   </tr>
   <tr>
-    <td rowspan="3">R7</td>
-    <td>polished_SRR24413072_raw_assembly.fasta</td>
-    <td>From raw long reads</td>
+    <td rowspan="2">R7</td>
+    <td>polished_SRR24413072_flye_assembly.fasta</td>
+    <td>From Flye assembly</td>
   </tr>
   <tr>
-    <td>polished_SRR24413072_processed_assembly.fasta</td>
-    <td>From Canu corrected long reads</td>
-  </tr>
-  <tr>
-    <td>shortreads_assembly_SRR24413072.fasta</td>
-    <td>From DNA short reads only</td>
+    <td>polished_SRR24413072_canu_assembly.fasta</td>
+    <td>From Canu assembly</td>
   </tr>
 
   <tr>
-    <td rowspan="3">HP126</td>
-    <td>polished_SRR24413066_raw_assembly.fasta</td>
-    <td>From raw long reads</td>
+    <td rowspan="2">HP126</td>
+    <td>polished_SRR24413066_flye_assembly.fasta</td>
+    <td>From Flye assembly</td>
   </tr>
   <tr>
-    <td>polished_SRR24413066_processed_assembly.fasta</td>
-    <td>From Canu corrected long reads</td>
-  </tr>
-  <tr>
-    <td>shortreads_assembly_SRR24413066.fasta</td>
-    <td>From DNA short reads only</td>
+    <td>polished_SRR24413066_canu_assembly.fasta</td>
+    <td>From Canu assembly</td>
   </tr>
 
   <tr>
-    <td rowspan="3">DV3</td>
-    <td>polished_SRR24413081_raw_assembly.fasta</td>
-    <td>From raw long reads</td>
+    <td rowspan="2">DV3</td>
+    <td>polished_SRR24413081_flye_assembly.fasta</td>
+    <td>From Flye assembly</td>
   </tr>
   <tr>
-    <td>polished_SRR24413081_processed_assembly.fasta</td>
-    <td>From Canu corrected long reads</td>
-  </tr>
-  <tr>
-    <td>shortreads_assembly_SRR24413081.fasta</td>
-    <td>From DNA short reads only</td>
+    <td>polished_SRR24413081_canu_assembly.fasta</td>
+    <td>From Canu assembly</td>
   </tr>
 </table>
 
