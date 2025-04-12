@@ -9,13 +9,15 @@ Assembly polishing is done to correct any errors left in the assembly by using D
 
 ## Input for this step 
 
-`.fasta` files of the assemblies generated from Flye and `.fastq.gz` files of the processed DNA short reads.
+* `.fasta` files of the assemblies generated from Flye and Canu.
+* `.fastq.gz` files of the processed DNA short reads.
 
 <table>
   <thead>
     <tr>
       <th>Strain</th>
       <th>Flye assembly file</th>
+      <th>Canu assembly file</th>
       <th>Processed DNA short reads file</th>
     </tr>
   </thead>
@@ -23,6 +25,7 @@ Assembly polishing is done to correct any errors left in the assembly by using D
     <tr>
       <td rowspan="2">R7</td>
       <td rowspan="2">SRR24413072_processed_assembly.fasta</td>
+      <td rowspan="2">canu_SRR24413072.contigs.fasta</td>
       <td>SRR24413071_1_paired.fastq.gz</td>
     </tr>
     <tr>
@@ -31,6 +34,7 @@ Assembly polishing is done to correct any errors left in the assembly by using D
     <tr>
       <td rowspan="2">HP126</td>
       <td rowspan="2">SRR24413066_processed_assembly.fasta</td>
+      <td rowspan="2">canu_SRR24413066.contigs.fasta</td>
       <td>SRR24413065_1_paired.fastq.gz</td>
     </tr>
     <tr>
@@ -39,6 +43,7 @@ Assembly polishing is done to correct any errors left in the assembly by using D
     <tr>
       <td rowspan="2">DV3</td>
       <td rowspan="2">SRR24413081_processed_assembly.fasta</td>
+      <td rowspan="2">canu_SRR24413081.contigs.fasta</td>
       <td>SRR24413080_1_paired.fastq.gz</td>
     </tr>
     <tr>
@@ -85,44 +90,61 @@ samtools index aligned_reads_sorted.bam
 
 ## Input for this step 
 
-`.fasta` files of the assemblies generated from Flye and, `.bam` and `.bam.bai` files generated from mapping.
+* `.fasta` files of the assemblies generated from Flye and Canu.
+*  `.bam` and `.bam.bai` files generated from mapping.
 
 <table>
   <thead>
     <tr>
       <th>Strain</th>
       <th>Flye assembly file</th>
-      <th>Mapped index files</th>
+      <th>Mapped index files from Flye assemblies</th>
+      <th>Canu assembly file</th>
+      <th>Mapped index files from Canu assemblies</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td rowspan="2">R7</td>
-      <td rowspan="2">SRR24413072_processed_assembly.fasta</td>
-      <td>aligned_reads_SRR24413072_sorted.bam</td>
+      <td>R7</td>
+      <td>SRR24413072_processed_assembly.fasta</td>
+      <td>
+        flye_aligned_reads_SRR24413072_sorted.bam<br>
+        flye_aligned_reads_SRR24413072_sorted.bam.bai
+      </td>
+      <td>canu_SRR24413072.contigs.fasta</td>
+      <td>
+        canu_aligned_reads_SRR24413072_sorted.bam<br>
+        canu_aligned_reads_SRR24413072_sorted.bam.bai
+      </td>
     </tr>
     <tr>
-      <td>aligned_reads_SRR24413072_sorted.bam.bai</td>
+      <td>HP126</td>
+      <td>SRR24413066_processed_assembly.fasta</td>
+      <td>
+        flye_aligned_reads_SRR24413066_sorted.bam<br>
+        flye_aligned_reads_SRR24413066_sorted.bam.bai
+      </td>
+      <td>canu_SRR24413066.contigs.fasta</td>
+      <td>
+        canu_aligned_reads_SRR24413066_sorted.bam<br>
+        canu_aligned_reads_SRR24413066_sorted.bam.bai
+      </td>
     </tr>
     <tr>
-      <td rowspan="2">HP126</td>
-      <td rowspan="2">SRR24413066_processed_assembly.fasta</td>
-      <td>aligned_reads_SRR24413066_sorted.bam</td>
-    </tr>
-    <tr>
-      <td>aligned_reads_SRR24413066_sorted.bam.bai</td>
-    </tr>
-    <tr>
-      <td rowspan="2">DV3</td>
-      <td rowspan="2">SRR24413081_processed_assembly.fasta</td>
-      <td>aligned_reads_SRR24413081_sorted.bam</td>
-    </tr>
-    <tr>
-      <td>aligned_reads_SRR24413081_sorted.bam.bai</td>
+      <td>DV3</td>
+      <td>SRR24413081_processed_assembly.fasta</td>
+      <td>
+        flye_aligned_reads_SRR24413081_sorted.bam<br>
+        flye_aligned_reads_SRR24413081_sorted.bam.bai
+      </td>
+      <td>canu_SRR24413081.contigs.fasta</td>
+      <td>
+        canu_aligned_reads_SRR24413081_sorted.bam<br>
+        canu_aligned_reads_SRR24413081_sorted.bam.bai
+      </td>
     </tr>
   </tbody>
 </table>
-
 
 ## The Process
 
