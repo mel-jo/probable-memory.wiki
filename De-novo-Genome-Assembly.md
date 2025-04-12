@@ -55,6 +55,8 @@ flye --nano-corr sample_correctedReads.fasta.gz \
 Each assembly will produce a `assembly_graph.gfa` file, which is a graphical representation of the assembly. It can be viewed after converting the file to something viewable, like a `.png` file using Bandage. 
 
 ```
+module load bioinfo-tools
+module load Bandage
 Bandage image assembly_graph.gfa assembly_graph.png
 ```
 
@@ -112,6 +114,26 @@ canu \
 cp -r canu_out/ assemblies/canu/
 ```
 
-`-nanopore-corrected` flag needs to be used here to tell Canu that the input DNA long reads have already been corrected. 
+`-nanopore-corrected` flag needs to be used here to tell Canu that the input DNA long reads have already been corrected. After assembly, Canu produces a `.report` file which gives insight into the assemblies it has produced.
+
+| Metric                                | R7            | HP126| DV3|
+|---------------------------------------|-------------------------|-------------------------|-------------------------|
+| **Number of contigs**                 | 5                       | 3                       | 3                       |
+| **Total assembly size**               | 9,735,284 bp            | 8,813,208 bp            | 8,773,496 bp            |
+| **Largest contig**                    | 4,907,691 bp            | 8,573,036 bp            | 8,030,267 bp            |
+| **N50 / NG50**                        | 4,907,691 bp            | 8,573,036 bp            | 8,030,267 bp            |
+| **L50 / LG50**                        | 1 contig                | 1 contig                | 1 contig                |
+| **N90**                               | 292,278 bp              | 194,840 bp              | 192,109 bp              |
+| **Unassembled sequences**             | 41 (660,453 bp)         | 17 (317,900 bp)         | 25 (440,341 bp)         |
+| **Coverage (after trimming)**         | ~37.6×                  | ~35.25×                 | ~37.35×                 |
+| **Corrected bases (post-trimming)**   | 360,802,329 bp          | 338,480,564 bp          | 358,640,427 bp          |
+| **Mean error rate (estimated)**       | ~0.88%                  | ~1.89%                  | ~1.01%                  |
 
 ### Output files from this step
+
+After assembly is done, there are a lot of files generated. The main files of interest are :
+
+| File               | Description                                                                                |
+|--------------------|--------------------------------------------------------------------------------------------|
+| assembly.contigs.fasta     | Final raw assembled contigs                                                                |
+| assembly.report  | Contains the data about all the metrics of the assembly |
