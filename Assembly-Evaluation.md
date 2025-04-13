@@ -1,8 +1,8 @@
-## Tools used in this step
+# Tools used in this step
 
 * [QUAST](https://github.com/ablab/quast) - It is used to evaluate the quality of genome assemblies as it gives a comprehensive set of metrics that help assess the accuracy, completeness, and contiguity of an assembled genome.
 
-## Input for this step
+# Input for this step
 
 `.fasta` files of the Canu assemblies, Flye assemblies and the reference genomes.
 
@@ -29,7 +29,7 @@ quast.py \
 
 This would produce a set of files for each run. But there are two files of interest to determine the quality of these assemblies: `report.html`, which has all the metrics necessary to evaluate this assembly and `icarus.html`, has Icarus visualizer which gives a side-by-side comparison between the assembly and the reference genome making it easy to see how much of the genome, the assembly has covered. 
 
-### R7 strain
+## R7 strain
 
 | Metric                                | **Canu Assembly**                | **Flye Assembly**                |
 |--------------------------------------|----------------------------------|----------------------------------|
@@ -52,7 +52,7 @@ _Canu assembly - Unlike with Flye assembly, there are no gaps. But there is a mi
 
 All things considered, the Flye assembly is the better choice to proceed with for downstream analyses here because it is more contiguous compared to the Canu assembly. There is also no misassemblies seen in the Flye assembly, but the Canu assembly has one. Fewer mismatches and indels per 100 kbp in Flye, also implies better base-level accuracy in that assembly. Flye assembly’s duplication ratio is exactly 1.000, indicating there is no redundancy in the assembled regions. But on the other hand, Canu assembly has a slight overrepresentation (duplication ratio 1.009) which suggests minor over-assembly or unresolved repeats as seen above by `tig00000002_pilon`. 
 
-### HP126 strain
+## HP126 strain
 
 | Metric                                | **Canu Assembly**              | **Flye Assembly**              |
 |--------------------------------------|--------------------------------|-------------------------------|
@@ -73,7 +73,7 @@ All things considered, the Flye assembly is the better choice to proceed with fo
 
 Here the assembly from Canu is better than Flye's. Canu's assembly is more contiguous with fewer contigs formed whilst also having the largest contig in size at 8.5 Mb compared to the 6.9 Mb contig from Flye. Both assemblies miss 0.5 Mb of the genome at different places, but the Canu assembly has captured more plasmid region than Flye did. Whilst Flye assembly has better base level accuracy with fewer mismatches and indels, these differences are relatively minor.
 
-### DV3 strain
+## DV3 strain
 
 | Metric                                | **Canu Assembly**              | **Flye Assembly**              |
 |--------------------------------------|--------------------------------|-------------------------------|
@@ -96,6 +96,6 @@ _Canu assembly - Here, the plasmid region takes a hit but more genomic region is
 
 Out of the three strains, the assembly for this strain is the worst with only 80% of the genome being covered. But out of these assemblies, Canu's assembly is marginally better here. Canu assembled the genome into fewer contigs and produced a substantially larger contig (8 Mbp vs 6.9 Mbp), indicating better assembly contiguity. Both assemblies are free of misassemblies and have the same indel rate, though Flye has slightly fewer mismatches and a slightly higher duplication ratio. The decision purely falls based on what needs to be prioritized, the genome region or the plasmid region. 
 
-## Output for this step
+# Output for this step
 
 `report.html` which has all the necessary information to know about the assemblies and `icarus.html` for seeing the assembly alignment to a reference. 
