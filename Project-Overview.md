@@ -123,7 +123,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   <tr>
     <td rowspan="1">15th April, 2025</td>
     <td>Genome annotation</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Genome assembly + reference annotation from NCBI assembly database</td>
     <td>PROKKA + eggnog-mapper</td>
     <td>2 days</td>
