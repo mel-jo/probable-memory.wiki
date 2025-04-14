@@ -7,7 +7,7 @@ Annotation helps give biological meaning to raw DNA sequences.
 
 ## Input for this step
 
-`.fasta` files of the final assemblies and `.gbff` files of the reference annotated genome [procured from NCBI](tobeadded.com), for each strain. 
+`.fasta` files of the final assemblies and `.gbff` files of the reference annotated genome [procured from NCBI](https://github.com/mel-jo/probable-memory/wiki/Annotation#approach-2-refined-prokka-for-improved-structural-and-functional-annotation), for each strain. 
 
 <table>
   <thead>
