@@ -45,7 +45,9 @@ In this step, three different approaches are used to annotate the best assembly 
 
 ### Approach 1: Naive Prokka for structural annotation
 
-This approach is done as a baseline where each assembly is annotated using Prokka without giving any external reference to work with. In this mode, Prokka relies completely on its internal databaseds and gene prediction algorithms to identify the coding sequences (CDS) and assign gene product names. In this approach, it is expected that a significant proportion of proteins/CDS's end up being labelled as hypothetical proteins. 
+This approach is done as a baseline where each assembly is annotated using Prokka without giving any external reference to work with. In this mode, Prokka relies completely on its internal databases and gene prediction algorithms to identify the coding sequences (CDS) and assign gene product names. It uses an inbuilt tool called Prodigal which runs through the assembly and find all the potential CDS's. Then Prokka converts these CDS into amino acids and matches them to its internal databases. If there is a CDS it cannot find a match for, that CDS gets marked as a hypothetical protein.
+
+In this approach, it is expected that a significant proportion of proteins/CDS's end up being labelled as hypothetical proteins. 
 
 ```
 module load bioinfo-tools
@@ -100,4 +102,67 @@ emapper.py -i naive_NNN_strain.faa \
            --output_dir annotation/eggnog
 ```
 
+## Interpretation and Output
+
+The main reason for running annotation with three different approaches was to see how genome interpretation is influenced when different strategies are used. One way to evaluate this is by seeing how much of the CDS were marked as hypothetical proteins in naive Prokka, and how much of these proteins were recovered from using refined Prokka and eggNOG-mapper. The numbers we need to work this out can be fetched by running some `grep` and `awk` commands on the `.faa` output files from both prokka approaches and the `.annotation` output files from eggNOG-mapper.
+
+### Parsing through the `.faa` file from Prokka
+
+There are two metrics needed to be fetched from the `.faa` file - the total number of CDS found by Prokka and the number of CDS's marked as hypothetical proteins. Opening a `.faa` file, it would look like this:
+
+```
+>LFKIGPHB_00001 hypothetical protein
+MGAVLVTLADWTAQRVSGTGILPVGVITGVGGGAYLAWLLFLERRSGKV
+>LFKIGPHB_00002 Tol-Pal system protein TolB
+MPSLSADGRVVAFASQATTFAPDSVKYRPQVFWKDLRTGALARVTARDVGAPADAWTDEA
+GISVRDLETGRTRRVQAPGTGRHGPPAPDAQARRIAFSSWATDLVPGDTNDTEDVFLLCR
+>LFKIGPHB_00003 hypothetical protein
+MTSMNRLHQWICSSDKWARGVERSLLPWALDGVEPGAATLEIGPGYGATTRVLERRVPGR
+LSVLEVDADFAKDLQETYGERVEVVHGDGTSMPFPDGGFDTVVCFTMLHHVPSPEQQDRL
+GRFRFRAVRGR
+>LFKIGPHB_00004 HTH-type transcriptional regulator NimR
+MLGTAEDVHHEVAARVGYASPSAFVAAFRRVVGVPPGVYFSP
+>LFKIGPHB_00005 Haloalkane dehalogenase
+MNDYVDTAALRIAYDVSGPPDGRPVVAVHGWPDDIHCWDGVLPYLHRAGCRVHRPYLRGF
+VPTLVLH
+```
+
+Each translated protein is labelled with `>` followed by the name of the protein or as a hypothetical protein. This can be used to calculate what is needed. 
+
+```
+# total proteins
+grep -c "^>" "file.faa"
+
+# hypothetical proteins
+grep -ci "hypothetical protein" "file.faa"
+```
+
+To look at how much of the hypothetical proteins eggNOG-mapper has resolved, the gene-IDs of those hypothetical proteins needs to be retrieved from the `.faa` file of naive Prokka. 
+
+```
+grep -i "^>.*hypothetical protein" file.faa | cut -d " " -f1 | sed 's/^>//' > hypo_ids.txt    #the gene-ids are saved in hypo_ids.txt file
+```
+
+### Parsing through the `.annotation` file from eggNOG-mapper
+
+The `.annotation` file is a tab delimited file which is much more detailed with columns which contains functional information for each predicted protein. It includes gene descriptions, GO terms, KEGG pathways, COG categories, enzyme codes, and orthology assignments — making it the primary output used for downstream functional analysis.
+
+```
+# column headers
+
+#query	seed_ortholog	evalue	score	eggNOG_OGs	max_annot_lvl	COG_category	Description	Preferred_name	GOs	EC	KEGG_ko	KEGG_Pathway	KEGG_Module	KEGG_Reaction	KEGG_rclass	BRITE	KEGG_TC	CAZy	BiGG_Reaction	PFAMs
+```
+A `grep + awk` command can be used to count how many hypothetical proteins marked by Prokka received meaningful functional annotations from eggNOG-mapper. Specifically, it filters for proteins that were assigned GO terms (column 10), KEGG orthologs (column 12), or KEGG pathways (column 13). The final count reflects the number of “rescued” hypothetical proteins with at least one known biological function.
+
+```
+grep -F -f hypo_ids.txt sample.annotations | awk -F"\t" '$10 != "" || $12 != "" || $13 != "" {print $1}' | sort -u | wc -l
+```
+
+Putting everything in together:
+
+| **Strain** | **Total CDS predicted by Prokka** | **Hypothetical proteins prediction - Naive Prokka (% Hypothetical)** | **Hypothetical proteins prediction - Refined Prokka w/ strain specific reference (% Hypothetical)** | **Hypothetical proteins prediction - Refined Prokka w/ general reference (% Hypothetical)** | **Hypothetical proteins not rescued by eggNOG-mapper (% not rescued)** |
+|------------|-----------------------------------|-----------------------------------------|-------------------------------------------------------------|---------------------------------------------------------------|--------------------------------------------|
+| R7         | 8407                              | 4651 (55.32%)                           | 2160 (25.69%)                                               | 2162 (25.72%)                                                 | 334 (7.2%)                               |
+| HP126      | 7682                              | 4189 (54.53%)                           | 1864 (24.26%)                                               | 1912 (24.89%)                                                 | 275 (6.6%)                               |
+| DV3        | 7646                              | 4156 (54.36%)                           | 1849 (24.18%)                                               | 1898 (24.82%)                                                 | 270 (6.5%)                               |
 
