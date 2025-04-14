@@ -166,3 +166,10 @@ Putting everything in together:
 | HP126      | 7682                              | 4189 (54.53%)                           | 1864 (24.26%)                                               | 1912 (24.89%)                                                 | 275 (6.6%)                               |
 | DV3        | 7646                              | 4156 (54.36%)                           | 1849 (24.18%)                                               | 1898 (24.82%)                                                 | 270 (6.5%)                               |
 
+* Naive Prokka is able to functionally annotate around 45% of all the proteins, whilst providing it with a reference helps to trickle that % down to 25%.
+* In this case it probably wasn't of any use to do a comparison between providing a general reference and a strain specific reference, but it is just to demonstrate a real-life scenario. Still the general reference annotation was able to match the results of strain specific reference annotation, highlighting the importance of its use. 
+* eggNOG-mapper drastically cuts down the number of unlabelled hypothetical proteins to 7%, making it an excellent tool to use for functional annotation. 
+
+In conclusion, combining Prokka with a high quality reference annotated genome for gene structure and eggNOG-mapper for function provides a balanced genome annotation strategy.
+
+
