@@ -96,6 +96,14 @@ Based on the tools I have used for QC, these are the parameters I had an eye on:
   </tbody>
 </table>
 
+## For Grade 5
 
+### Reads quality control 
+
+***How is the quality of your data?***
+
+The quality of the data was good already to begin with. Paired RNA short reads did not have any problems at all, but on the other hand the paired DNA short reads, especially the reverse strands had some minor % of adapter contamination as well as a drop-off quality at the end. 
+
+***How important is read preprocessing for downstream analyses and why?***
 
 
