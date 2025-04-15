@@ -35,8 +35,67 @@ In preprocessing, these are done:
 
 Based on the tools I have used for QC, these are the parameters I had an eye on:
 
-**For short reads - FastQC**
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="2"><strong>Long reads - Using NanoPlot</strong></td>
+    </tr>
+    <tr>
+      <td>Mean read length and quality</td>
+      <td>Average length and basecall quality score across all reads</td>
+    </tr>
+    <tr>
+      <td>N50 Read Length</td>
+      <td>Length at which 50% of the total bases are in reads of this length or longer</td>
+    </tr>
+    <tr>
+      <td>Quality score distribution</td>
+      <td>Proportion of reads above specific quality thresholds (e.g., Q10, Q15, etc.) which helps to assess the reliability of the dataset.</td>
+    </tr>
+    <tr>
+      <td>Read length distribution</td>
+      <td>Graphical depiction of read lengths which is used to spot anomalies or biases.</td>
+    </tr>
+    <tr>
+      <td>Read quality distribution</td>
+      <td>Histogram of per-read quality scores (mean Phred score per read).</td>
+    </tr>
+    <tr>
+      <td>Cumulative yield plot</td>
+      <td>Total number of bases generated over time — should plateau if the run went well.</td>
+    </tr>
+    <tr>
+      <td>Read length vs average read quality bivariate plot</td>
+      <td>Shows the relationship between read length and quality</td>
+    </tr>
+    <tr>
+      <td colspan="2"><strong>Short reads - Using FastQC but assessment done after aggregating reports with MultiQC</strong></td>
+    </tr>
+    <tr>
+      <td>Sequence Quality Histograms</td>
+      <td>Histogram of the average quality of reads per position</td>
+    </tr>
+    <tr>
+      <td>Per Sequence Quality Scores</td>
+      <td>Plot showing number of reads with an average quality score</td>
+    </tr>
+    <tr>
+      <td>Sequence Length Distribution</td>
+      <td>Shows the distribution of the read lengths</td>
+    </tr>
+    <tr>
+      <td>Adapter Content</td>
+      <td>Shows the % of adapter contamination at each position</td>
+    </tr>
+  </tbody>
+</table>
 
-Per 
+
 
 
