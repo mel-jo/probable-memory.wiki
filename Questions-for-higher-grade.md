@@ -96,14 +96,69 @@ Based on the tools I have used for QC, these are the parameters I had an eye on:
   </tbody>
 </table>
 
+### Genome and Metagenome Assembly
+
+***What does it mean to assemble genomic reads and what should the output be?***
+
 ## For Grade 5
 
 ### Reads quality control 
 
 ***How is the quality of your data?***
 
-The quality of the data was good already to begin with. Paired RNA short reads did not have any problems at all, but on the other hand the paired DNA short reads, especially the reverse strands had some minor % of adapter contamination as well as a drop-off quality at the end. 
+The quality of the data was good already to begin with. 
+
+Paired RNA short reads did not have any problems at all, but on the other hand the paired DNA short reads, especially the reverse strands had some minor % of adapter contamination as well as a drop-off quality at the end. 
 
 ***How important is read preprocessing for downstream analyses and why?***
 
+Reads preprocessing is essential to ensure high-quality, accurate and interpretable downstream analyses. The impact of preprocessing depends on the type of read.
 
+In the DNA short reads, preprocessing involved adapter trimming, quality trimming and filtering out shorter reads. These steps are necessary because:
+
+* Low quality bases can cause misalignments during mapping or errors in genome assembly.
+* Having reads with adapter contamination at the ends can confuse assemblers, causing contigs to be formed wrongly. 
+* Leaving in short reads after trimming can add noise. 
+
+In DNA long reads, Canu correction was done. This step is a bit crucial as these reads already possess more errors with the quality of reads hovering around 12-17. Canu detects and corrects sequencing errors using read self-overlaps. These corrected reads whilst having lower error rates will also have longer usable regions, increasing contiguity and correctness of the assemblies (although polishing was also done after assembly).
+
+***What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?***
+
+### Reads preprocessing
+
+***How many reads have been discarded after trimming?***
+
+| Strain | Initial read count | Reads count after trimming | Reads discarded   |
+|--------|--------------------|----------------------------|-------------------|
+| R7     | 1433028            | 1097800                    | 335228            |
+| HP126  | 1183170            | 934838                     | 248332            |
+| DV3    | 1073650            | 825306                     | 248344            |
+
+***How can this affect your future analyses and results?***
+
+Advantages:
+* Improved overall data quality by removing unreliable, low-quality and/or adapter contaminated parts of the reads.
+* More accurate assemblies can be made.
+* Given that around 20-25% of the reads are discarded, it helps to reduce computation time overall during mapping.
+
+Disadvantage:
+* If too many reads are discarded, genome coverage depth maybe not be good especially for low-complexity and/or GC-rich regions. 
+
+***How is the quality of your data after trimming?***
+
+* Per-base sequence quality improved, especially at the 3′ ends where low-quality tails were trimmed.
+* Ends with adapter contamination was trimmed off, even though the contamination was < 1%. 
+* Slight shortening of reads was seen, but majority retained high-quality bases.
+* Reads below minimum length threshold were discarded, preserving the integrity of the dataset.
+
+***What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?***
+
+For DNA short reads,
+```
+ILLUMINACLIP:${ADAPTERS}:2:30:10 \
+SLIDINGWINDOW:4:20 MINLEN:150
+```
+
+* `ILLUMINACLIP:${ADAPTERS}:2:30:10` trims adapter contamination in the reads with the help of adapter sequences Trimmomatic has inbuilt. 
+* `SLIDINGWINDOW:4:20` scans the reads with a 4 base window and trims when the average quality within that window drops below Q20. Q20 was chosen as a threshold because it basically means 99% base call accuracy, which is a good cutoff. 
+* `MINLEN:150` removes any reads which are lesser than 150 bp at the end. 
