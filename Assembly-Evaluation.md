@@ -37,6 +37,8 @@ This would produce a set of files for each run. But there are two files of inter
 | **Duplication ratio**                | 1.009                            | 1.000                            |
 | **Largest alignment**                | 4,910,723                        | 9,361,194                        |
 | **Total aligned length**             | 9,410,713                        | 9,653,734                        |
+| **NG50**             | 4,910,723                        | 9,361,194                       |
+| **LG50**             | 1                        | 1                       |
 | **# Misassemblies**                  | 1                                | 0                                |
 | **Misassembled contig length**       | 39,376                           | 0                                |
 | **# mismatches per 100 kbp**         | 0.34                             | 0.21                             |
@@ -60,6 +62,8 @@ All things considered, the Flye assembly is the better choice to proceed with fo
 | **Duplication ratio**                | 1                              | 1                             |
 | **Largest alignment**                | 8,578,855               | 6,973,408                     |
 | **Total aligned length**             | 8,819,142               | 8,727,420                     |
+| **NG50**                             | 8,578,855                        | 6,973,408                     |
+| **LG50**             | 1                        | 1                       |
 | **# Misassemblies**                  | 0                              | 0                             |
 | **# mismatches per 100 kbp**         | 0.35                           | 0.25                     |
 | **# indels per 100 kbp**             | 1.53                           | 0.87                    |
@@ -81,6 +85,8 @@ Here the assembly from Canu is better than Flye's. Canu's assembly is more conti
 | **Duplication ratio**                | 1                              | 1.003                         |
 | **Largest alignment**                | 8,035,839                  | 6,977,687                     |
 | **Total aligned length**             | 8,779,469                 | 8,757,914                     |
+| **NG50**             | 8,035,839                         | 6,977,687                       |
+| **LG50**             | 1                        | 1                       |
 | **# Misassemblies**                  | 0                              | 0                             |
 | **# mismatches per 100 kbp**         | 0.32                           | 0.27                      |
 | **# indels per 100 kbp**             | 1.5                            | 1.5                           |
