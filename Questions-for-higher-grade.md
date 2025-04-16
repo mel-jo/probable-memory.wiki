@@ -146,6 +146,45 @@ All in all, there were differences seen in metrics like the number of contigs, t
 
 ***What does it mean that coverage of a genome is 98% at depth of 40X?***
 
+It means that 98% of the reference genome is covered by the reads at least once, and since the depth is 40x, on average each base is covered by at least 40 reads. 
+
+***Would you expect to see other letters than A, T, G, C in the DNA sequence of an assembly? If so, what would they mean?***
+
+Other letters can mostly be expected to be seen in unpolished assemblies.
+
+* `N` - Unknown base
+* `R` - Purines; A/G
+* `Y` - Pyrimidines; C/T
+
+### Assembly evaluation
+
+***What are the measures that we can use to summarize the quality of an assembly? Name and explain at least three.***
+
+| Metric          | Description                                                                                                                                                                                         |
+|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| # of contigs    | Number of contigs in the assembly. Lower number implies higher contiguity - better assembly                                                                                                         |
+| NGA50           | Shows the length at which 50% of the aligned assembly is contained in contigs of that length, more stingent than NG50 as it considers portions of the contig which align correctly to the reference |
+| # misassemblies | Number of times the contigs deviate from the reference; low count suggest higher structural accuracy of the assembly.                                                                               |
+
+***How does your assembly compare with the reference assembly? What could have caused the differences?***
+
+***Do you think your assembly is better/worse than the public one?***
+
+(Discussed in context of comparing R7 assembly with the assembly submitted by the authors of Beganovic et al., [in NCBI](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_022760195.1/))
+
+The assembly I have is slightly worse than the public assembly. Here are some of the key statistics which can be compared:
+
+| Metric    | R7 assembly from Flye | Public R7 assembly |
+|-----------|-----------------------|--------------------|
+| Size      | 9,653,734             | 9,660,595          |
+| # contigs | 2                     | 2                  |
+| N50       | 9.35 Mb               | 9.4 Mb             |
+| L50       | 1                     | 1                  |
+
+Whilst the metrics nearly match upto each other, the biggest contig which corresponds to the genome of `S. rimosus` [has a gap](https://github.com/mel-jo/probable-memory/wiki/Assembly-Evaluation#r7-strain), which causes the assembly I got to have a lesser size than the public R7 assembly. 
+
+When the assemblies for other strains are considered, they are more fragmented and have more gaps/discrepancies in comparison to the public assemblies. 
+
 ## For Grade 5
 
 ### Reads quality control 
