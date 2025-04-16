@@ -100,6 +100,52 @@ Based on the tools I have used for QC, these are the parameters I had an eye on:
 
 ***What does it mean to assemble genomic reads and what should the output be?***
 
+Genomic reads are assembled to reconstruct the original genome from these reads by finding overlaps and connecting them into more continuous sequences. The output out of an assembler would be the `.fasta` files of the assembled contiguous sequences/contigs and a report file summarizing statistics about the assembly. (also a log file about the events which happened during assembly)
+
+***What information can you get from the plots and reports given by the assembler (if you get any)?***
+
+For this project, I used both Flye and Canu assemblers. 
+
+From Flye assembler:
+* From the assembly_info.txt file, information about each contig is mentioned like coverage, circularity, multiplicity etc.,
+* Assembly graph visualizations in form of `.gfa` file, which can be visualized using Bandage
+
+From Canu assembler:
+The report `assembly.report` file from Canu is a lot more complex and informative which includes metrics about number of reads, coverage estimates, read length distributions (before/after trimming), contig stats, read classifications (unique, repeat continuous, unique anchor etc.,), estimated error rates and the final contig refinement summary.
+
+***What intermediate steps generate informative output about the assembly?***
+
+| Step              | Tool      | Description                                                 |
+|-------------------|-----------|-------------------------------------------------------------|
+| Correction and Trimming       | Canu      | Improves read accuracy and quality              |
+| Overlap detection | Canu/Flye | Shows read-to-read connectivity                             |
+| Graph generation  | Flye      | Shows possible circularity, repeats, or unresolved branches |
+| Polishing         | Pilon     | Refines consensus                                           |
+
+***How many contigs do you expect? How many do you obtain?***
+
+In total, 2 contigs was expected. One for _S. rimosus_' genome and one for its linear plasmid. But that was not the case with any of the strains. 
+
+| Strain | Contigs from Flye | Contigs from Canu |
+|--------|-------------------|-------------------|
+| R7     | 2                 | 5                 |
+| HP126  | 4                 | 3                 |
+| DV3    | 4                 | 3                 |
+
+***What are “contigs”, “unitigs” and “scaffolds”?***
+
+* Contigs - Continuous sequences assembled from overlapped reads
+* Unitigs - These are unambiguous stretches of sequence, but these are smaller than contigs.
+* Scaffolds - Ordered contigs connected using read-pair info and may contain gaps. 
+
+***Do you expect the same result between different assemblers, for the same data?***
+
+No, it is simply because both the assemblers used here, use very different approaches for assembly. Even though both assemblers had to work with Canu corrected long reads, Flye uses repeat graphs to resolve structure which is faster. But Canu on the other hand uses an "overlap-layout-consensus" approach and also has a trimming step beforehand. This approach is slower and more conservative than Flye's.
+
+All in all, there were differences seen in metrics like the number of contigs, total genome length assembled, misassemblies etc.,
+
+***What does it mean that coverage of a genome is 98% at depth of 40X?***
+
 ## For Grade 5
 
 ### Reads quality control 
@@ -151,7 +197,7 @@ Disadvantage:
 * Slight shortening of reads was seen, but majority retained high-quality bases.
 * Reads below minimum length threshold were discarded, preserving the integrity of the dataset.
 
-***What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?***
+***What quality threshold did you choose for the leading/trailing/sliding window parameters, and why?***
 
 For DNA short reads,
 ```
@@ -162,3 +208,4 @@ SLIDINGWINDOW:4:20 MINLEN:150
 * `ILLUMINACLIP:${ADAPTERS}:2:30:10` trims adapter contamination in the reads with the help of adapter sequences Trimmomatic has inbuilt. 
 * `SLIDINGWINDOW:4:20` scans the reads with a 4 base window and trims when the average quality within that window drops below Q20. Q20 was chosen as a threshold because it basically means 99% base call accuracy, which is a good cutoff. 
 * `MINLEN:150` removes any reads which are lesser than 150 bp at the end. 
+
