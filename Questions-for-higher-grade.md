@@ -185,6 +185,29 @@ Whilst the metrics nearly match upto each other, the biggest contig which corres
 
 When the assemblies for other strains are considered, they are more fragmented and have more gaps/discrepancies in comparison to the public assemblies. 
 
+### Annotation
+
+***What is the difference between structural and functional annotation?***
+
+Structural annotation focuses on identifying the genomic elements in the assembly like CDSs. motifs, tRNAs etc., whilst functional annotations assigns some biological meaning to those identified elements like a GO term or labelling a function. 
+
+***What types of features are detected by the software? Would you trust the prediction of some features over others and why?***
+
+PROKKA can detect CDS, tRNAs, rRNAs, ncRNAs, and signal peptides. Prediction on highly conserved features like rRNAs, tRNAs, core metabolism genes can be very reliable as the sequences would be conserved. But other CDS predictions and those labelled as hypothetical proteins are less reliable due to false positive/incomplete homology in the internal database.
+
+***Why is it more difficult to do the functional annotation in eukaryotic genomes?***
+
+* Eukaryotic genomes are larger and more complex with the added trouble of more introns and more repetitive regions. 
+* Many proteins are part of multi-gene families with divergent functions which makes it harder to assign the proper functional term. 
+* Non-model organisms lack well-annotated reference genomes making it harder to predict function. 
+
+***How can you evaluate the quality of the obtained functional annotation?***
+
+* By looking at the % of functionally annotated genes (and how many are assigned to be hypothetical proteins)
+* Cross checking with a tool like eggNOG-mapper to compare annotations
+* Manually checking the terms assigned (not really feasible)
+* Checking the consistency of annotation across strains
+
 ## For Grade 5
 
 ### Reads quality control 
@@ -248,3 +271,28 @@ SLIDINGWINDOW:4:20 MINLEN:150
 * `SLIDINGWINDOW:4:20` scans the reads with a 4 base window and trims when the average quality within that window drops below Q20. Q20 was chosen as a threshold because it basically means 99% base call accuracy, which is a good cutoff. 
 * `MINLEN:150` removes any reads which are lesser than 150 bp at the end. 
 
+### Genome and Metagenome Assembly 
+
+***What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?***
+
+k-mer is a sequence of k bases from a read. It is typically used in a de Bruikm graph assembler like SPAdes to find the overlaps between reads. 
+
+Small k-mer 
+Pro: Better overlap detection and good for low coverage reads
+Con: High chance of false overlaps
+
+Large k-mer
+Pro: Resolves repeats better and gives higher specificity.
+Con: Requires higher coverage.
+
+***Some assemblers can include a read-correction step before doing the assembly. What is this step doing?*** 
+
+In DNA long reads, Canu correction was done. This step is a bit crucial as these reads already possess more errors with the quality of reads hovering around 12-17. Canu detects and corrects sequencing errors using read self-overlaps. These corrected reads whilst having lower error rates will also have longer usable regions, increasing contiguity and correctness of the assemblies (although polishing was also done after assembly). 
+
+### Annotation 
+
+***How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?*** 
+
+***How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?***  
+
+Around 50% of the CDS's were marked as hypothetical proteins when naive Prokka was run and it dropped to ~25% when Prokka was run with a reference annotated genome. This happens because these proteins 
