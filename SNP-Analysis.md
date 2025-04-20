@@ -59,3 +59,37 @@ samtools view -S -b aligned_reads.sam > aligned_reads.bam
 samtools sort aligned_reads.bam -o aligned_reads_sorted.bam
 samtools index aligned_reads_sorted.bam
 ```
+Using the `.bam` and `.bam.bai` output files from mapping the mutant short reads onto the wild-type genome, bcftools can do variant calling. That can be done by using a two-part code connected by pipes, like this:
+
+```
+module load bioinfo-tools
+module load bcftools
+
+bcftools mpileup -Ou -f assembly.fasta aligned_reads_sorted.bam | bcftools call -mv --ploidy 1 -Ob -o mutant.bcf   
+
+#-Ou flag tells to pass uncompressed BCF to pipe
+#-Ob flag saves the bcf output with given name
+#--ploidy 1 is added since S. rimosus is haploid
+```
+First a raw base by base summary is built, where the variants which occur at each position is recorded using `mpileup`. It produces the depth at each base, what base was observed in each read and quality scores. Then using the data collected `mpileup`, `call` tries to determine if there is real evidence of mutation in the mutant strain. It simply applies statistical models to calculate genotype likelihood and decide if the difference is real. 
+
+If the difference is real (statistically significant), a BCF/VCF record is made which is also labeled with depth (DP) and quality (QUAL). To save memory, the variant records are saved as `.bcf`, but to analyze them that file can be converted to a `.vcf` file which is more readable.
+
+```
+bcftools view mutant.bcf > mutant.vcf
+```
+
+The variants recorded can also be filtered out with certain thresholds. For instance, variants which have a depth < 10 or quality < 20 were flagged as `LOWQUAL` here. 
+
+```
+bcftools filter -s LOWQUAL -e 'QUAL<20 || INFO/DP<10' mutant.vcf > mutant_filtered.vcf
+```
+
+Inspecting an variant entry from `.vcf`, it would look like this:
+```
+#CHROM  POS     ID      REF     ALT     QUAL    FILTER  INFO    FORMAT
+contig_3_pilon  15176   .       G       A       225.422 PASS    DP=204;VDB=0.16934;SGB=-0.693147;MQSBZ=0;MQ0F=0;AC=1;AN=1;DP4=0,0,73,80;MQ=60   GT:PL   1:255,0
+
+```
+
+At base 15176 on contig_3_pilon (the genome), the reference base G has been confidently replaced with A. 204 reads (depth - DP) support the call, all of them match the ALT allele. The call is high-quality (QUAL=225) and passes the filter applied. The genotype 1 also confirms this mutation.
