@@ -131,7 +131,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   <tr>
     <td rowspan="2">22nd April, 2025</td>
     <td>Mutant DNA short reads mapping to the wild-type assembly for SNP analysis</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Wild-type genome assembly + Pre-processed mutant DNA short reads</td>
     <td>BWA</td>
     <td>1 hr</td>
@@ -146,7 +146,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   <tr>
     <td rowspan="1">25th April, 2025</td>
     <td>SNP analysis</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Results from mapping DNA short reads to the assemblies</td>
     <td>BCFtools</td>
     <td>12 hrs</td>
