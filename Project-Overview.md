@@ -138,7 +138,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   </tr>
   <tr>
     <td>Mutant strain RNA reads mapping for DE analysis</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Annotated genome assemblies + Pre-processed mutant RNA short reads</td>
     <td>STAR</td>
     <td>4 hrs</td>
@@ -154,21 +154,21 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   <tr>
     <td rowspan="3">1st May, 2025</td>
     <td>Reads counting</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Results from mapping RNA short reads to the assemblies</td>
     <td>featureCounts</td>
     <td>2 hrs</td>
   </tr>
   <tr>
     <td>Saturation analysis</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Read count matrix</td>
     <td>RStudio</td>
     <td>2 hrs</td>
   </tr>
   <tr>
     <td>Differential expression analysis</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Read count matrix</td>
     <td>DESeq2</td>
     <td>2 hrs</td>
