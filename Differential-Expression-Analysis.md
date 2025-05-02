@@ -112,6 +112,8 @@ RNA short reads are collected in triplicates from the three strains.
 
 # The Process
 
+## Mapping
+
 The same [mapping step from Assembly Polishing](https://github.com/mel-jo/probable-memory/wiki/Assembly-Polishing#the-process) is done here, but this time all the RNA reads will be mapped onto the wildtype strain's assembly.  
 
 ```
@@ -126,6 +128,8 @@ bwa index assembly.fasta
 #does mapping and pipes it down to also have mapped reads sorted and saved as .bam file
 bwa mem -t 2 assembly.fasta read_1.fastq.gz read_2.fastq.gz | samtools sort -@ 2 -o aligned_reads_sorted.bam
 ```
+
+## featureCounts
 
 The resulting `.bam` files generated for each RNA-seq (paired) sample will be used by featureCounts to calculate the number of reads from each sample which map onto the genes present in the wild type strain. 
 
@@ -142,4 +146,54 @@ featureCounts -T 2 -p \
 
 There will be two files as output from this. 
 * An summary file gives a count of reads which got assigned to a gene and reads which did not get assigned to any gene due to various reasons like not getting mapped, poor mapping quality, ambiguity, read getting mapped to multiple places etc., 
-* A text file containing a large matrix
+* A text file containing a matrix of raw read counts. The rows represents the genes present in the wild type strain whilst the columns represent individual (paired) RNA seq samples. 
+
+## Saturation analysis (in R)
+
+Before differential expression analysis is done between the wild type strain and the mutant strains, saturation analysis is done on the RNA-seq samples. It is done to determine if the sequencing depth (number of reads per sample) is sufficient to capture most of the expressed genes in a sample. This helps to give an idea about how good the sequencing data at hand is, and if additional sequencing is necessary. This is done on the generated read counts matrix by plotting the number of genes unearthed at different fraction of reads in each RNA seq sample. 
+
+```
+library(tidyverse)
+
+# Load and clean raw count matrix
+counts <- read.delim("bwa_featurecounts_matrix.txt", comment.char = "#", row.names = 1, check.names = FALSE)[, -c(1:5)]
+
+# Saturation function
+saturation_curve <- function(x, sample, steps = 10, reps = 3, threshold = 1) {
+  total <- sum(x)
+  tibble(Fraction = rep(seq(0.1, 1, length.out = steps), reps),
+         Rep = rep(1:reps, each = steps)) %>%
+    rowwise() %>%
+    mutate(DetectedGenes = sum(rmultinom(1, size = round(total * Fraction), prob = x) >= threshold),
+           Sample = sample)
+}
+
+# Map: SRR ID → strain
+strain_map <- c(
+  SRR24516456 = "DV3", SRR24516457 = "DV3", SRR24516458 = "DV3",
+  SRR24516459 = "HP126", SRR24516460 = "HP126", SRR24516461 = "HP126",
+  SRR24516462 = "R7", SRR24516463 = "R7", SRR24516464 = "R7"
+)
+
+# Build saturation data with proper labels
+saturation_data <- map_dfr(colnames(counts), ~saturation_curve(counts[[.x]], .x)) %>%
+  mutate(SampleID = str_extract(Sample, "SRR[0-9]+"),
+         Strain = strain_map[SampleID],
+         SampleLabel = paste(SampleID, "-", Strain))
+
+# Generate and save plots per strain
+for (strain in unique(saturation_data$Strain)) {
+  data <- filter(saturation_data, Strain == strain)
+  
+  p <- ggplot(data, aes(x = Fraction, y = DetectedGenes, color = SampleLabel)) +
+    geom_line(stat = "summary", fun = mean) +
+    geom_ribbon(stat = "summary", fun.data = mean_se, aes(fill = SampleLabel), alpha = 0.2) +
+    labs(title = paste("Saturation Analysis:", strain), x = "Fraction of Reads", y = "Detected Genes") +
+    theme_minimal()
+  
+  print(p)
+  ggsave(paste0(strain, "_saturation_plot.png"), p, width = 8, height = 5)
+}
+```
+
+
