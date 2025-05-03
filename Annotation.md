@@ -49,6 +49,10 @@ This approach is done as a baseline where each assembly is annotated using Prokk
 
 In this approach, it is expected that a significant proportion of proteins/CDS's end up being labelled as hypothetical proteins. 
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 module load bioinfo-tools
 module load prokka
@@ -59,6 +63,8 @@ prokka --outdir annotation/prokka/naive/ \
        --force \       #use this flag if output directory already exists
        assembly.fasta
 ```
+
+</details>
 
 ### Approach 2: Refined Prokka for improved structural and functional annotation
 
@@ -74,6 +80,10 @@ Note 1: Technically, the R7 strain used in this project is just the ATCC 10970 s
 
 Note 2: When parsing through the NCBI datasets repo to find a reference genome, the results must be filtered to have complete assemblies which are annotated by NCBI RefSeq. After a genome is chosen, download the file which will have both sequence and annotation (.gbff). 
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 module load bioinfo-tools
 module load prokka
@@ -85,11 +95,17 @@ prokka --outdir annotation/prokka/refined \
        --force \       #use this flag if output directory already exists
        assembly.fasta
 ```
+</details>
+
 ### Approach 3: eggNOG-mapper for deeper functional annotation
 
 Whilst Naive and refined Prokka focus primarily on structural annotation whilst also attempting to do some basic functional annotation by assigning product names based on its internal databases or reference proteins, it is limited in scope and often results in a high number of "hypothetical proteins". In contrast, eggNOG-mapper performs dedicated functional annotation by using orthology relationships across a vast database of gene families. 
 
 In the naive Prokka approach, the potential coding sequences in the genome are identified and translated into amino acids. These sequences are saved in the `.faa` file. eggNOG-mapper takes that file as input, and looks for the closest matching ortholog in its database for each sequence and then assigns several things like Functional names GO terms, KEGG pathways, COG functional categories etc.,
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 module load bioinfo-tools
@@ -101,6 +117,8 @@ emapper.py -i naive_NNN_strain.faa \
            --cpu 2 \
            --output_dir annotation/eggnog
 ```
+</details>
+
 
 ## Interpretation and Output
 
@@ -128,6 +146,9 @@ VPTLVLH
 ```
 
 Each translated protein is labelled with `>` followed by the name of the protein or as a hypothetical protein. This can be used to calculate what is needed. 
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 # total proteins
@@ -136,12 +157,18 @@ grep -c "^>" "file.faa"
 # hypothetical proteins
 grep -ci "hypothetical protein" "file.faa"
 ```
+</details>
 
 To look at how much of the hypothetical proteins eggNOG-mapper has resolved, the gene-IDs of those hypothetical proteins needs to be retrieved from the `.faa` file of naive Prokka. 
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 grep -i "^>.*hypothetical protein" file.faa | cut -d " " -f1 | sed 's/^>//' > hypo_ids.txt    #the gene-ids are saved in hypo_ids.txt file
 ```
+</details>
 
 ### Parsing through the `.annotation` file from eggNOG-mapper
 
@@ -154,9 +181,15 @@ The `.annotation` file is a tab delimited file which is much more detailed with 
 ```
 A `grep + awk` command can be used to count how many hypothetical proteins marked by Prokka received meaningful functional annotations from eggNOG-mapper. Specifically, it filters for proteins that were assigned GO terms (column 10), KEGG orthologs (column 12), or KEGG pathways (column 13). The final count reflects the number of “rescued” hypothetical proteins with at least one known biological function.
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 grep -F -f hypo_ids.txt sample.annotations | awk -F"\t" '$10 != "" || $12 != "" || $13 != "" {print $1}' | sort -u | wc -l
 ```
+
+</details>
 
 Putting everything in together:
 
