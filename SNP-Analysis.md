@@ -41,6 +41,10 @@ In this step, a comprehensive analysis is done to identify SNPs in the mutant st
 
 First up, the short reads have to be mapped onto the reference genome by following the steps from [assembly polishing](https://github.com/mel-jo/probable-memory/wiki/Assembly-Polishing#the-process).
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 #load the necessary modules
 
@@ -59,7 +63,13 @@ samtools view -S -b aligned_reads.sam > aligned_reads.bam
 samtools sort aligned_reads.bam -o aligned_reads_sorted.bam
 samtools index aligned_reads_sorted.bam
 ```
+</details>
+
 Using the `.bam` and `.bam.bai` output files from mapping the mutant short reads onto the wild-type genome, bcftools can do variant calling. That can be done by using a two-part code connected by pipes, like this:
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 module load bioinfo-tools
@@ -71,19 +81,31 @@ bcftools mpileup -Ou -f assembly.fasta aligned_reads_sorted.bam | bcftools call 
 #-Ob flag saves the bcf output with given name
 #--ploidy 1 is added since S. rimosus is haploid
 ```
+</details>
+
 First a raw base by base summary is built, where the variants which occur at each position is recorded using `mpileup`. It produces the depth at each base, what base was observed in each read and quality scores. Then using the data collected `mpileup`, `call` tries to determine if there is real evidence of mutation in the mutant strain. It simply applies statistical models to calculate genotype likelihood and decide if the difference is real. 
 
 If the difference is real (statistically significant), a BCF/VCF record is made which is also labeled with depth (DP) and quality (QUAL). To save memory, the variant records are saved as `.bcf`, but to analyze them that file can be converted to a `.vcf` file which is more readable.
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 bcftools view mutant.bcf > mutant.vcf
 ```
+</details>
 
 The variants recorded can also be filtered out with certain thresholds. For instance, variants which have a depth < 10 or quality < 20 were flagged as `LOWQUAL` here. 
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 bcftools filter -s LOWQUAL -e 'QUAL<20 || INFO/DP<10' mutant.vcf > mutant_filtered.vcf
 ```
+</details>
 
 Inspecting an variant entry from `.vcf`, it would look like this:
 ```
