@@ -57,6 +57,10 @@ Assembly polishing is done to correct any errors left in the assembly by using D
 
 First up, the assemblies have to be prepared by indexing the assembly into a compressed, searchable version of the assembly. This makes it easier for BWA to find where each short read might align in the assembly, down the line. 
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 #load the necessary modules
 
@@ -68,20 +72,31 @@ module load samtools
 
 bwa index assembly.fasta
 ```
+</details>
 
 This step produces 5 different files - `.amb`, `ann`, `.bwt`, `.pac`, `.sa`. All of these files will be used by BWA during alignment. Now, the reads can be aligned to the assembly. Here BWA takes each read pair and tries to find the best match on the assembly, as it compares the reads to the index and calculates where the read likely originated. The results are saved in a `.sam` file. 
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 bwa mem assembly.fasta read_1.fastq.gz read_2.fastq.gz > aligned_reads.sam
 ```
+</details>
 
 Then the resulting `.sam` file is converted to a `.bam` file, as it makes the file smaller and easier to process. The `.bam` file is also sorted and indexed into a `.bam.bai` file, as the `.bam.bai` index file make it easier for the downstream tools to access regions of `.bam` quickly, rather than parsing through the file every time. 
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 samtools view -S -b aligned_reads.sam > aligned_reads.bam
 samtools sort aligned_reads.bam -o aligned_reads_sorted.bam
 samtools index aligned_reads_sorted.bam
 ```
+</details>
 
 # Polishing
 
@@ -150,6 +165,10 @@ samtools index aligned_reads_sorted.bam
 
 Pilon goes through the assembly and then the aligned reads in `.bam` file to scan for mismatches, low-confidence regions etc. If a lot of reads disagree with a specific position in the assembly, Pilon corrects it. 
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 module load bioinfo-tools
 module load pilon
@@ -160,6 +179,7 @@ java -Xmx16G -jar $PILON_HOME/pilon.jar \
   --output polished_assembly \
   --threads 8
 ```
+</details>
 
 ## Output in this step 
 
