@@ -16,6 +16,10 @@
 
 QUAST is run on all 6 assemblies generated so far in this project, using the respective strain reference genomes. 
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 module load bioinfo-tools
 module load quast
@@ -26,6 +30,7 @@ quast.py \
   -o output_dir/ \
   --threads 2
 ```
+</details>
 
 This would produce a set of files for each run. But there are two files of interest to determine the quality of these assemblies: `report.html`, which has all the metrics necessary to evaluate this assembly and `icarus.html`, has Icarus visualizer which gives a side-by-side comparison between the assembly and the reference genome making it easy to see how much of the genome, the assembly has covered. 
 
