@@ -16,6 +16,11 @@ Raw DNA long reads generated from GridION from the _S.rimosus_ strains - R7, HP1
 ### Quality Checking the reads before correction
 
 Nanoplot is used to quality check the long reads before using Canu for correction. 
+
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 #loading the necessary modules
 module load bioinfo-tools
@@ -26,7 +31,9 @@ module load NanoPlot
 NanoPlot --fastq long_reads.fastq.gz \
 -o init_qc/
 
-``` 
+```
+</details>
+ 
 The resulting output file `NanoPlot-report.html` has the information required to interpret the quality of these reads, along with a number of plots to study. One plot of importance to just analyze the quality of reads we are starting with is by seeing the Read lengths vs Average read quality KDE plot.
 
 <div align="center">
@@ -52,6 +59,10 @@ Whilst Canu is typically a genome assembler, in this step it is used for "correc
 
 Reference: Koren, S., Walenz, B.P., Berlin, K. et al. Canu: scalable and accurate long-read assembly via adaptive k-mer weighting and repeat separation. Genome Res 27, 722-736 (2017). https://doi.org/10.1101/gr.215087.116 
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 #loading the necessary modules
 module load bioinfo-tools
@@ -65,12 +76,17 @@ canu \
     genomeSize=9.6m \
     -nanopore-raw long_reads.fastq.gz
 ```
+</details>
 
 The output corrected long read files are in the form of `fasta.gz`, which can now be evaluated using NanoPlot. 
 
 ### Quality Checking the reads after correction
 
 The corrected long reads can be evaluated using NanoPlot again. 
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 #loading the necessary modules
@@ -80,6 +96,8 @@ module load NanoPlot
 NanoPlot --fastq correctedReads.fasta.gz \
 -o after_qc/
 ``` 
+</details>
+
 The output file `NanoPlot-report.html` from these reads will not be as informative as the reports from the raw long reads were, since all the quality scores are lost when the reads were corrected. Still we can compare the qualities between these reads before and after correction by comparing the raw statistics of the reads. 
 
 | Metric             | SRR24413066 (Raw) | SRR24413066 (Corrected) | SRR24413072 (Raw) | SRR24413072 (Corrected) | SRR24413081 (Raw) | SRR24413081 (Corrected) |
@@ -243,6 +261,10 @@ RNA short reads are collected in triplicates from the three strains.
 ### Quality checking before trimming
 FastQC is used to evaluate each of these reads. Then MultiQC is used to generate a comparative aggregated report from all results out of FastQC.
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 #loading the necessary modules
 module load bioinfo-tools
@@ -264,6 +286,7 @@ multiqc dna_shortreads/init_qc \
 multiqc rna_shortreads/init_qc \
 -o rna_shortreads/init_qc/multiqc_report
 ```
+</details>
 
 A quick view into the generated MultiQC reports `multiqc_report.html` gives the following insights about the reads:
 * In the RNA short reads, there is no residual adapter sequences in the reads. But on the contrary, there is some % of residual sequences in the reverse strands of DNA short reads. 
@@ -285,6 +308,10 @@ Based on these results, trimming needs to be done on the DNA short reads. But at
 ### Pre-processing of DNA short reads
 
 Moving ahead with preprocessing those DNA short reads, Trimmomatic is used. 
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 module load bioinfo-tools
@@ -309,6 +336,8 @@ do
       SLIDINGWINDOW:4:20 MINLEN:150
 done
 ```
+</details>
+
 
 | Flag used                          | Reason                                                        |
 |------------------------------------|---------------------------------------------------------------|
@@ -321,6 +350,10 @@ done
 ### QC of DNA short reads after trimming
 
 The same approach of FastQC + MultiQC is used to evaluate these processed reads. 
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 #loading the necessary modules
@@ -336,6 +369,8 @@ fastqc processed_reads/DNA_short_reads/*.fastq.gz \
 multiqc dna_shortreads/after_qc \
 -o /dna_shortreads/after_qc/multiqc_report
 ```
+</details>
+
 Looking at the output MultiQC report `multiqc_report.html`, it looks like the problems noticed in these short reads have been resolved.
 * The quality of the reads, mainly the reverse strands have been improved drastically.
 
@@ -347,6 +382,10 @@ Looking at the output MultiQC report `multiqc_report.html`, it looks like the pr
 ### Pre-processing of RNA short reads
 
 Trimmomatic is run again on these RNA short read with only the `MINLEN:35` flag to remove any reads lesser than 35 bp.
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 module load bioinfo-tools
@@ -369,6 +408,7 @@ for file1 in "$INPUT_DIR"/*_1.fastq.gz; do
         MINLEN:35
 done
 ```
+</details>
 
 ## Output files from this step
 `fastq.gz` of the processed DNA short reads and RNA short reads. 
