@@ -116,6 +116,10 @@ RNA short reads are collected in triplicates from the three strains.
 
 The same [mapping step from Assembly Polishing](https://github.com/mel-jo/probable-memory/wiki/Assembly-Polishing#the-process) is done here, but this time all the RNA reads will be mapped onto the wildtype strain's assembly.  
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 #load the necessary modules
 module load bioinfo-tools
@@ -128,10 +132,16 @@ bwa index assembly.fasta
 #does mapping and pipes it down to also have mapped reads sorted and saved as .bam file
 bwa mem -t 2 assembly.fasta read_1.fastq.gz read_2.fastq.gz | samtools sort -@ 2 -o aligned_reads_sorted.bam
 ```
+</details>
+
 
 ## featureCounts
 
 The resulting `.bam` files generated for each RNA-seq (paired) sample will be used by featureCounts to calculate the number of reads from each sample which map onto the genes present in the wild type strain. 
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 module load bioinfo-tools
@@ -143,6 +153,8 @@ featureCounts -T 2 -p \
   -g ID -t CDS \
   *.bam
 ```
+</details>
+
 
 There will be two files as output from this. 
 * An summary file gives a count of reads which got assigned to a gene and reads which did not get assigned to any gene due to various reasons like not getting mapped, poor mapping quality, ambiguity, read getting mapped to multiple places etc., 
@@ -151,6 +163,10 @@ There will be two files as output from this.
 ## Saturation analysis (in R)
 
 Before differential expression analysis is done between the wild type strain and the mutant strains, saturation analysis is done on the RNA-seq samples. It is done to determine if the sequencing depth (number of reads per sample) is sufficient to capture most of the expressed genes in a sample. This helps to give an idea about how good the sequencing data at hand is, and if additional sequencing is necessary. This is done on the generated read counts matrix by plotting the number of genes unearthed at different fraction of reads in each RNA seq sample. 
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 library(tidyverse)
@@ -213,8 +229,11 @@ ggplot(saturation_data, aes(x = Fraction, y = DetectedGenes, color = Sample)) +
   theme_minimal()
 
 ```
+
+</details>
+
 This produces graph of the number of genes "discovered" as the fraction of reads is increased in each RNA seq sample.
 
-![image](https://github.com/user-attachments/assets/4641c247-072b-47bb-9705-232de938713f)
+<img src="https://github.com/user-attachments/assets/4641c247-072b-47bb-9705-232de938713f" alt="drawing" width="1000"/>
 
 
