@@ -38,6 +38,10 @@ Reference: Kolmogorov, M., Yuan, J., Lin, Y. et al. Assembly of long, error-pron
 
 Using Flye, the DNA long reads are de nove assembled. Depending on the type of DNA long reads used, the flag `--nano-corr` or `--nano-raw` will be used. 
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 # load the necessary modules
 
@@ -52,13 +56,21 @@ flye --nano-corr sample_correctedReads.fasta.gz \
       --threads 2
 
 ```
+</details>
+
 Each assembly will produce a `assembly_graph.gfa` file, which is a graphical representation of the assembly. It can be viewed after converting the file to something viewable, like a `.png` file using Bandage. 
+
+<details>
+<summary>Code</summary>
+<br>
 
 ```
 module load bioinfo-tools
 module load Bandage
 Bandage image assembly_graph.gfa assembly_graph.png
 ```
+</details>
+
 
 | Strain | Assembly from Canu corrected DNA long reads |
 |--------|---------------------------------------------|
@@ -90,6 +102,10 @@ Reference: Koren, S., Walenz, B.P., Berlin, K. et al. Canu: scalable and accurat
 
 Since the DNA long reads are already corrected using Canu, that step is skipped and the reads are subjected to trimming and assembly. 
 
+<details>
+<summary>Code</summary>
+<br>
+
 ```
 #loading the modules
 module load bioinfo-tools
@@ -113,6 +129,7 @@ canu \
 
 cp -r canu_out/ assemblies/canu/
 ```
+</details>
 
 `-nanopore-corrected` flag needs to be used here to tell Canu that the input DNA long reads have already been corrected. After assembly, Canu produces a `.report` file which gives insight into the assemblies it has produced.
 
