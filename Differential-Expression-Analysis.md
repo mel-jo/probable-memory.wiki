@@ -232,8 +232,190 @@ ggplot(saturation_data, aes(x = Fraction, y = DetectedGenes, color = Sample)) +
 
 </details>
 
-This produces graph of the number of genes "discovered" as the fraction of reads is increased in each RNA seq sample.
+<p align="center">
+<img src="https://github.com/user-attachments/assets/4641c247-072b-47bb-9705-232de938713f" width="900"/>
+</p>
 
-<img src="https://github.com/user-attachments/assets/4641c247-072b-47bb-9705-232de938713f" alt="drawing" width="1000"/>
+This produces a graph of the number of genes "discovered" as the fraction of reads is increased in each RNA seq sample. As seen here, all the samples have the number of genes discovered plateau by 0.5-0.75 fraction, showing that the reads have good enough sequencing depth. 
 
+## Differential Analysis between wild type strain and mutant strain (in R)
 
+The matrix from featureCounts is used to find the differentially expressed genes (DEG's) in the mutant strain compared to the wild-type strain, which are statistically significant and passes certain thresholds. 
+
+<details>
+<summary>Code</summary>
+<br>
+
+```
+# Install and load packages
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
+packages <- c("DESeq2", "edgeR", "apeglm", "tidyverse", "pheatmap")
+BiocManager::install(packages, ask = FALSE)
+lapply(packages, library, character.only = TRUE)
+
+# Read count data
+counts <- read.delim("featurecounts_matrix.txt",
+                     comment.char = "#", row.names = 1, check.names = FALSE)[, -c(1:5)]
+colnames(counts) <- colnames(counts) %>% basename() %>% str_remove("_bwa.sorted.bam")
+
+# Define samples
+sample_ids <- c("SRR24516459", "SRR24516460", "SRR24516461", "SRR24516462", "SRR24516463", "SRR24516464")
+counts_sub <- counts[, sample_ids]
+sample_info <- data.frame(row.names = sample_ids,
+                          condition = rep(c("HP126", "R7"), each = 3))
+
+# Unfiltered Analysis
+# DESeq2 analysis on unfiltered counts
+dds_unfiltered <- DESeqDataSetFromMatrix(counts_sub, sample_info, design = ~condition)
+dds_unfiltered <- DESeq(dds_unfiltered)
+
+# Results extraction
+res_unfiltered <- results(dds_unfiltered, contrast = c("condition", "HP126", "R7"))
+res_unfiltered <- lfcShrink(dds_unfiltered, coef = "condition_WT_vs_mutant", type = "apeglm")
+
+# Apply thresholds: padj < 0.05 and |log2FC| >= 1
+unfiltered_degs_filtered <- subset(res_unfiltered, padj < 0.05 & abs(log2FoldChange) >= 1)
+
+cat("[Unfiltered] Genes tested:", nrow(res_unfiltered), "\n")
+cat("[Unfiltered] Significant DEGs:", nrow(unfiltered_degs_filtered), "\n")
+
+write.csv(as.data.frame(unfiltered_degs_filtered), "file.csv")
+```
+
+</details>
+
+This code will give the DEG's present between the two strains with the thresholds of adjusted p-value less than 0.05 and the |log2FC| value of atleast 1. log2FC measures the levels of change in gene expression between both the strains on base 2 log scale, and keeping the |log2FC| threshold to be atleast 1 ensures that the DEG's whose expression levels either doubles or halves gets captured. These thresholds help capture genes with significant impact and filter out smaller (possibly not relevant) DEG's even if they are statistically significant. 
+
+In additon to this, a counts per million (CPM) filter is also implemented to improve the DEG's curated. CPM is a normalization step done on the raw reads as it helps adjust for differing sequencing depths in the samples. Adding in the filter to ignore genes which do not have a CPM of 1 in atleast 3 samples, helps to keep genes which are meaningfully expressed in atleast half of the samples (3 replicates each for wild-type and mutant) 
+
+<details>
+<summary>Code</summary>
+<br>
+
+```
+# Filtered Analysis
+# CPM to filter lowly expressed genes
+dge <- DGEList(counts = counts_sub)
+keep <- rowSums(cpm(dge) > 1) >= 3
+counts_filt <- counts_sub[keep, ]
+
+# DESeq2 analysis on filtered counts
+dds_filt <- DESeqDataSetFromMatrix(counts_filt, sample_info, design = ~condition)
+dds_filt <- DESeq(dds_filt)
+
+# Results extraction
+res_filt <- results(dds_filt, contrast = c("condition", "HP126", "R7"))
+res_filt <- lfcShrink(dds_filt, coef = "condition_R7_vs_HP126", type = "apeglm")
+
+# Apply thresholds: padj < 0.05 and |log2FC| >= 1
+filtered_degs_filtered <- subset(res_filt, padj < 0.05 & abs(log2FoldChange) >= 1)
+write.csv(as.data.frame(filtered_degs_filtered), "C:/Users/josem/OneDrive/Documents/Genome Analysis/de_analysis/DE_R7_vs_HP126_filtered_filtered_log2FC1.csv")
+
+cat("[Filtered] Genes tested:", nrow(res_filt), "\n")
+cat("[Filtered] Significant DEGs:", nrow(filtered_degs_filtered), "\n")
+```
+
+</details>
+
+The results of this analysis can be visualized with three distinct graphs. 
+* **Principal Component Analysis (PCA)**
+
+This is done on the samples used for the analysis, to see how much they differ among each other. Ideally, replicate samples produced from the same strain would have to cluster together and the samples from different strains should widely separate from each other. It helps to confirm the consistency of gene expression amongst the replicates.
+
+<details>
+<summary>Code</summary>
+<br>
+
+```
+vsd <- vst(dds_filt)
+pca_data <- plotPCA(vsd, intgroup = "condition", returnData = TRUE)
+percentVar <- round(100 * attr(pca_data, "percentVar"))
+
+ggplot(pca_data, aes(PC1, PC2, color = condition)) +
+  geom_point(size = 3) +
+  labs(title = "PCA Plot: R7 vs HP126",
+       x = paste0("PC1: ", percentVar[1], "% variance"),
+       y = paste0("PC2: ", percentVar[2], "% variance")) +
+  theme_minimal()
+```
+
+</details>
+
+* **Heatmap of 30 most DEG's**
+
+This helps to visualize the expression patters of the most significant DEG's across the two strains. It plots the genes in rows and the columns show the samples. The heatmap is colored based on the expression levels of DEG's. The genes (and samples) are clustered into groups by similarity via hierarchical clustering. This highlights strain-specific patterns and confirms if the DEG's separation between the strains are biologically meaningful. 
+
+<details>
+<summary>Code</summary>
+<br>
+
+```
+# Heatmap of top 30 DEGs
+top_genes <- head(order(filtered_degs_filtered$padj, na.last = NA), 30)
+mat <- assay(vsd)[rownames(filtered_degs_filtered)[top_genes], ] %>%
+  t() %>% scale() %>% t()
+
+pheatmap(mat,
+         annotation_col = as.data.frame(colData(vsd)[, "condition", drop = FALSE]),
+         cluster_rows = TRUE, cluster_cols = TRUE,
+         main = "Top 30 Differentially Expressed Genes")
+```
+
+</details>
+
+* **Volcano map**
+
+Volcano map gives a global view of all the DEG's and non-DEG's present, whilst showing how much of the DEG's are over-expressed in the wild-type and in the mutant strain. The genes are scatter plotted between log(adjusted p-value) and log(fold change), with the genes under-expressed in mutant strain falling in the left and the genes over-expressed falling in the right. The map can also label the top DEG's which can be candidates for further analysis. 
+
+<details>
+<summary>Code</summary>
+<br>
+
+```
+# Prepare volcano data
+volcano_data <- as.data.frame(res_filt) %>%
+  mutate(Significance = case_when(
+    padj < 0.05 & log2FoldChange > 1 ~ "Upregulated",
+    padj < 0.05 & log2FoldChange < -1 ~ "Downregulated",
+    TRUE ~ "Not Significant"
+  )) %>%
+  rownames_to_column("gene")  # Add gene names for labeling
+
+# OPTIONAL: pick top genes to label (e.g., top 10 by lowest padj)
+top_genes <- volcano_data %>%
+  filter(Significance != "Not Significant") %>%
+  arrange(padj) %>%
+  head(20)
+
+# Volcano plot with labels
+ggplot(volcano_data, aes(x = log2FoldChange, y = -log10(padj), color = Significance)) +
+  geom_point(alpha = 0.7, size = 1.5) +
+  geom_text_repel(data = top_genes,
+                  aes(label = gene),
+                  size = 3,
+                  box.padding = 0.3,
+                  max.overlaps = Inf,
+                  segment.color = "black") +
+  scale_color_manual(values = c("Upregulated" = "firebrick", 
+                                "Downregulated" = "royalblue", 
+                                "Not Significant" = "grey")) +
+  labs(title = "Volcano Plot: HP126 vs R7",
+       x = "Log2 Fold Change",
+       y = "-Log10 Adjusted p-value") +
+  theme_minimal() +
+  theme(legend.position = "right")
+```
+</details>
+
+### Analysis between wild-type and HP126 mutant strain
+
+| Details          | Unfiltered | Filtered with CPM of 1 in atleast 3 samples |
+|------------------|------------|---------------------------------------------|
+| Genes considered | 8407       | 7883                                        |
+| DEG's found      | 2747       | 2695                                        |
+
+* PCA
+
+![image](https://github.com/user-attachments/assets/38ba69b6-5b33-4251-a012-34dffe2044b4)
+
+* 
