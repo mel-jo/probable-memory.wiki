@@ -327,16 +327,19 @@ This is done on the samples used for the analysis, to see how much they differ a
 <br>
 
 ```
-vsd <- vst(dds_filt)
-pca_data <- plotPCA(vsd, intgroup = "condition", returnData = TRUE)
-percentVar <- round(100 * attr(pca_data, "percentVar"))
+vsd <- vst(dds_filt, blind=FALSE)
+mat   <- assay(vsd)
+meta  <- as.data.frame(colData(vsd))
 
-ggplot(pca_data, aes(PC1, PC2, color = condition)) +
-  geom_point(size = 3) +
-  labs(title = "PCA Plot: R7 vs HP126",
-       x = paste0("PC1: ", percentVar[1], "% variance"),
-       y = paste0("PC2: ", percentVar[2], "% variance")) +
-  theme_minimal()
+pcaData <- plotPCA(vsd, intgroup="condition", returnData=TRUE)
+percentVar <- round(100 * attr(pcaData, "percentVar"))
+
+ggplot(pcaData, aes(PC1, PC2, color=condition, label=name)) +
+  geom_point(size=4) +
+  xlab(paste0("PC1: ",percentVar[1],"% variance")) +
+  ylab(paste0("PC2: ",percentVar[2],"% variance")) +
+  theme_minimal() +
+  ggtitle("PCA (R7, HP126, DV3 RNA-seq)")
 ```
 
 </details>
@@ -396,8 +399,8 @@ ggplot(volcano_data, aes(x = log2FoldChange, y = -log10(padj), color = Significa
                   box.padding = 0.3,
                   max.overlaps = Inf,
                   segment.color = "black") +
-  scale_color_manual(values = c("Upregulated" = "firebrick", 
-                                "Downregulated" = "royalblue", 
+  scale_color_manual(values = c("Upregulated" = "red", 
+                                "Downregulated" = "blue", 
                                 "Not Significant" = "grey")) +
   labs(title = "Volcano Plot: HP126 vs R7",
        x = "Log2 Fold Change",
@@ -407,15 +410,242 @@ ggplot(volcano_data, aes(x = log2FoldChange, y = -log10(padj), color = Significa
 ```
 </details>
 
-### Analysis between wild-type and HP126 mutant strain
+### Results
 
-| Details          | Unfiltered | Filtered with CPM of 1 in atleast 3 samples |
-|------------------|------------|---------------------------------------------|
-| Genes considered | 8407       | 7883                                        |
-| DEG's found      | 2747       | 2695                                        |
+| -            | R7 vs HP126                                                                     | R7 vs DV3                                                                       |
+|--------------|---------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| Genes considered - Unfiltered/Filtered | 8407/7883                                                                       | 8407/7883                                                                       |
+| DEGs - Unfiltered/Filtered             | 2747/2695                                                                       | 2705/2695                                                                       |
+| PCA          | ![image](https://github.com/user-attachments/assets/816ff156-3d6a-4087-91da-9addffb704b5) | ![image](https://github.com/user-attachments/assets/b8bc01bd-435b-45c3-842c-0f730d7e9f52) |
+| Heatmap      | ![image](https://github.com/user-attachments/assets/9615b4e3-8bd1-42e5-b0c6-6c75a7b3967c) | ![image](https://github.com/user-attachments/assets/62407553-b2f4-47da-8cf4-fd03d0ecf5e9) |
+| Volcano plot | ![image](https://github.com/user-attachments/assets/65454f06-2402-44e0-a548-e84b8bafedb8) | ![image](https://github.com/user-attachments/assets/a7de4362-e03d-46d9-8fcd-762b53922c9b) |
 
-* PCA
+Applying a CPM filter to the read counts reduced the total number of genes analyzed by approximately 500, thereby increasing the statistical power for identifying differentially expressed genes (DEGs). Going by these results, it's clear that the RNA-seq replicates are clearly distinct from each other (via the PCA plots). The heatmap of the top ranked DEG's also shows that the replicates show the same kind of expression pattern which gets clustered together based on the strain. Additionally, the volcano plot provides a global overview of the differential expression results, revealing a clear separation between significantly upregulated and downregulated genes.  
 
-![image](https://github.com/user-attachments/assets/38ba69b6-5b33-4251-a012-34dffe2044b4)
+## Metabolic reconstruction
 
-* 
+Using the differentially expressed genes found here, the changes in major metabolic pathways across the strains can be tracked. For this, the main target pathways would be:
+
+* **Glycolysis** - Glycolysis is the major pathway involved in generating Acetyl-CoA. It would be expected that the (some/all) enzymes involved in this process would be upregulated in the hyperproducer compared to the wild strain. 
+* **Fatty Acid Biosynthesis** - The main precursor needed for the synthesis of oxytetracycline is Malonyl-CoA/Malonyl-[acp] which is formed during the fatty acid biosynthesis pathway, which uses Acetyl-CoA formed during glycolysis. But there is also competition from the formation of downstream long chain fatty acids. Hence the expectation in the hyperproducer is that the enzymes involved in formation of Malonyl-[acp] would be upregulated whilst the ones involved in downstream fatty acid synthesis would be downregulated.
+* **Type II PKS/Tetracycline synthesis** - Here is the main pathway where oxytetracycline is synthesized. The enzymes here would have to be upregulated in the hyperproducer. 
+
+To trace these pathways, KEGG pathways was used and put together as follows.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/78ce1782-b90e-4a96-9bad-2b75d58a6064" width="900"/>
+</p>
+
+<table>
+  <tr>
+    <th>EC Number</th>
+    <th>KEGG Entry</th>
+    <th>PROKKA Annotation</th>
+    <th>Name</th>
+    <th>Fold Change - HP126 vs R7</th>
+    <th>Fold Change - DV3 vs R7</th>
+  </tr>
+  <tr>
+    <td colspan="6" align="center"><b>Glycolysis</b></td>
+  </tr>
+  <tr>
+    <td>2.7.1.63</td>
+    <td>K00886</td>
+    <td>POGLOKJJ_03118</td>
+    <td>polyphosphate glucokinase</td>
+    <td rowspan="7">not significant</td>
+    <td rowspan="7">not significant</td>
+  </tr>
+  <tr>
+    <td>2.7.1.2</td>
+    <td>K25026</td>
+    <td>POGLOKJJ_06360</td>
+    <td>glucokinase</td>
+  </tr>
+  <tr>
+    <td>2.7.1.40</td>
+    <td>K00918</td>
+    <td>POGLOKJJ_08860</td>
+    <td>pyruvate kinase</td>
+  </tr>
+  <tr>
+    <td>1.2.4.1</td>
+    <td>K00163</td>
+    <td>POGLOKJJ_05939</td>
+    <td>pyruvate dehydrogenase E1 component</td>
+  </tr>
+  <tr>
+    <td>1.2.4.1</td>
+    <td>K00164</td>
+    <td>POGLOKJJ_05392</td>
+    <td>pyruvate dehydrogenase E2 component</td>
+  </tr>
+  <tr>
+    <td>1.2.4.1</td>
+    <td>K00382</td>
+    <td>POGLOKJJ_06302</td>
+    <td>dihydrolipoyl dehydrogenase</td>
+  </tr>
+  <tr>
+    <td>1.2.7.11</td>
+    <td>K00174</td>
+    <td>POGLOKJJ_04696</td>
+    <td>2-oxoglutarate</td>
+  </tr>
+  <tr>
+    <td colspan="6" align="center"><b>Fatty Acid Biosynthesis</b></td>
+  </tr>
+  <tr>
+    <td>6.4.1.2</td>
+    <td>K11262</td>
+    <td>POGLOKJJ_03239</td>
+    <td>acetyl-CoA carboxylase</td>
+    <td rowspan="7">not significant</td>
+    <td rowspan="7">not significant</td>
+  </tr>
+  <tr>
+    <td>2.3.1.39</td>
+    <td>K00645</td>
+    <td>POGLOKJJ_03889</td>
+    <td>S-malonyltransferase</td>
+  </tr>
+  <tr>
+    <td>2.3.1.180</td>
+    <td>K09458</td>
+    <td>POGLOKJJ_02239</td>
+    <td>3-oxoacyl-[acyl-carrier-protein] synthase II</td>
+  </tr>
+  <tr>
+    <td>1.1.1.100</td>
+    <td>K00648</td>
+    <td>POGLOKJJ_02239</td>
+    <td>3-oxoacyl-[acyl-carrier-protein] synthase III</td>
+  </tr>
+  <tr>
+    <td>1.1.1.100</td>
+    <td>K00059</td>
+    <td>POGLOKJJ_01636</td>
+    <td>3-oxoacyl-[acyl-carrier protein] reductase III</td>
+  </tr>
+  <tr>
+    <td>1.3.1.10</td>
+    <td>K00070</td>
+    <td>POGLOKJJ_06541</td>
+    <td>enoyl-[acyl-carrier protein] reductase III</td>
+  </tr>
+  <tr>
+    <td>6.2.1.3</td>
+    <td>K01897</td>
+    <td>POGLOKJJ_06872</td>
+    <td>long-chain-fatty-acid-CoA ligase</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td colspan="6" align="center"><b>Type II PKS/Tetracycline synthesis</b></td>
+  </tr>
+  <tr>
+    <td>OxyD</td>
+    <td>K14244</td>
+    <td>POGLOKJJ_00770</td>
+    <td>amidotransferase</td>
+    <td>1.86</td>
+    <td>-12.61</td>
+  </tr>
+  <tr>
+    <td>OxyA</td>
+    <td>K05551</td>
+    <td>POGLOKJJ_00767</td>
+    <td>minimal PKS ketosynthase</td>
+    <td>2.39</td>
+    <td>-1.206</td>
+  </tr>
+  <tr>
+    <td>OxyB</td>
+    <td>K05552</td>
+    <td>POGLOKJJ_00768</td>
+    <td>minimal PKS chain-length factor</td>
+    <td>1.977</td>
+    <td>-12.167</td>
+  </tr>
+  <tr>
+    <td>OxyC</td>
+    <td>K05553</td>
+    <td>POGLOKJJ_00769</td>
+    <td>minimal PKS acyl carrier protein</td>
+    <td>1.528</td>
+    <td>-11.073</td>
+  </tr>
+  <tr>
+    <td>OxyL</td>
+    <td>K14220</td>
+    <td>POGLOKJJ_00775</td>
+    <td>ketoreductase</td>
+    <td>2.86</td>
+    <td>-13.312</td>
+  </tr>
+  <tr>
+    <td>OxyJ</td>
+    <td>K14249</td>
+    <td>POGLOKJJ_00776</td>
+    <td>bifunctional cyclase/aromatase</td>
+    <td>2.466</td>
+    <td>-12.982</td>
+  </tr>
+  <tr>
+    <td>OxyN</td>
+    <td>K14250</td>
+    <td>POGLOKJJ_00779</td>
+    <td>cyclase</td>
+    <td>2.651</td>
+    <td>-12.166</td>
+  </tr>
+  <tr>
+    <td>OxyE</td>
+    <td>K14251</td>
+    <td>POGLOKJJ_00780</td>
+    <td>6-methyltransferase</td>
+    <td>2.622</td>
+    <td>-13.711</td>
+  </tr>
+  <tr>
+    <td>OxyF</td>
+    <td>K14252</td>
+    <td>POGLOKJJ_00781</td>
+    <td>6-methyltetramide 4-monooxygenase</td>
+    <td>2.361</td>
+    <td>-12.528</td>
+  </tr>
+  <tr>
+    <td>OxyQ</td>
+    <td>K14253</td>
+    <td>POGLOKJJ_00782</td>
+    <td>4-aminoanhydrotetracycline N4-methyltransferase</td>
+    <td>2.291</td>
+    <td>-8.972</td>
+  </tr>
+  <tr>
+    <td>1.14.13.38</td>
+    <td>K23104</td>
+    <td>POGLOKJJ_00783</td>
+    <td>anhydrotetracycline 6-monooxygenase</td>
+    <td>1.976</td>
+    <td>-10.523</td>
+  </tr>
+  <tr>
+    <td>1.3.99.27</td>
+    <td>K14254</td>
+    <td>POGLOKJJ_00784</td>
+    <td>tetracycline dehydrogenase</td>
+    <td>3.05</td>
+    <td>-12.677</td>
+  </tr>
+  <tr>
+    <td>1.3.99.27</td>
+    <td>K21997</td>
+    <td>POGLOKJJ_00785</td>
+    <td>5a,11a-didehydrotetracycline reductase</td>
+    <td rowspan="2">not significant</td>
+    <td rowspan="2">not significant</td>
+  </tr>
+</table>
