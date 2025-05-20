@@ -303,7 +303,7 @@ A quick view into the generated MultiQC reports `multiqc_report.html` gives the 
 ![image](https://github.com/user-attachments/assets/185fa080-378e-456f-b1bb-29cbdda21a85)
 ![image](https://github.com/user-attachments/assets/ae535e13-2214-4a0a-807d-ec8009c423cb)
 
-Based on these results, trimming needs to be done on the DNA short reads. But at the same time, some processing will be done on the RNA short reads to remove smaller reads in them. 
+Based on these results, trimming needs to be done on the DNA short reads. But at the same time, no preprocessing is needed on the RNA short reads as they look good to be used as it is. 
 
 ### Pre-processing of DNA short reads
 
@@ -379,38 +379,7 @@ Looking at the output MultiQC report `multiqc_report.html`, it looks like the pr
 
 * There was no residual adapter sequences found in the short reads. 
 
-### Pre-processing of RNA short reads
-
-Trimmomatic is run again on these RNA short read with only the `MINLEN:35` flag to remove any reads lesser than 35 bp.
-
-<details>
-<summary>Code</summary>
-<br>
-
-```
-module load bioinfo-tools
-module load trimmomatic
-
-INPUT_DIR="RNA_short_reads/"
-OUTPUT_DIR="processed_reads/RNA_short_reads/"
-
-for file1 in "$INPUT_DIR"/*_1.fastq.gz; do
-    sample=$(basename "$file1" _1.fastq.gz)
-    file2="$INPUT_DIR/${sample}_2.fastq.gz"
-
-    echo "Trimming sample: $sample"
-
-    java -jar $TRIMMOMATIC_HOME/trimmomatic-0.39.jar PE \
-        -threads 4 \
-        "$file1" "$file2" \
-        "$OUTPUT_DIR/${sample}_1_paired.fastq.gz" "$OUTPUT_DIR/${sample}_1_unpaired.fastq.gz" \
-        "$OUTPUT_DIR/${sample}_2_paired.fastq.gz" "$OUTPUT_DIR/${sample}_2_unpaired.fastq.gz" \
-        MINLEN:35
-done
-```
-</details>
-
 ## Output files from this step
-`fastq.gz` of the processed DNA short reads and RNA short reads. 
+`fastq.gz` of the processed DNA short reads. 
 
 
