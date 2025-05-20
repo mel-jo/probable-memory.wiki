@@ -430,12 +430,13 @@ Using the differentially expressed genes found here, the changes in major metabo
 * **Fatty Acid Biosynthesis** - The main precursor needed for the synthesis of oxytetracycline is Malonyl-CoA/Malonyl-[acp] which is formed during the fatty acid biosynthesis pathway, which uses Acetyl-CoA formed during glycolysis. But there is also competition from the formation of downstream long chain fatty acids. Hence the expectation in the hyperproducer is that the enzymes involved in formation of Malonyl-[acp] would be upregulated whilst the ones involved in downstream fatty acid synthesis would be downregulated.
 * **Type II PKS/Tetracycline synthesis** - Here is the main pathway where oxytetracycline is synthesized. The enzymes here would have to be upregulated in the hyperproducer. 
 
-To trace these pathways, KEGG pathways was used and put together as follows.
+To trace these pathways, KEGG pathways was used and put together as a complete pathway. 
 
 <p align="center">
 <img src="https://github.com/user-attachments/assets/78ce1782-b90e-4a96-9bad-2b75d58a6064" width="900"/>
 </p>
 
+Here is the list of CDSs which were identified during annotation on the wildtype genome which are the enzymes involved in the metabolic process of oxytetracycline production. Alongside with that, the fold-change of these enzymes in the mutants w.r.t the wild-type are noted down as well. 
 <table>
   <tr>
     <th>EC Number</th>
@@ -464,8 +465,8 @@ To trace these pathways, KEGG pathways was used and put together as follows.
   </tr>
   <tr>
     <td>2.7.1.40</td>
-    <td>K00918</td>
-    <td>POGLOKJJ_08860</td>
+    <td>K00873</td>
+    <td>POGLOKJJ_02746</td>
     <td>pyruvate kinase</td>
   </tr>
   <tr>
@@ -475,13 +476,13 @@ To trace these pathways, KEGG pathways was used and put together as follows.
     <td>pyruvate dehydrogenase E1 component</td>
   </tr>
   <tr>
-    <td>1.2.4.1</td>
-    <td>K00164</td>
-    <td>POGLOKJJ_05392</td>
+    <td>2.3.1.12</td>
+    <td>K00627</td>
+    <td>POGLOKJJ_06301</td>
     <td>pyruvate dehydrogenase E2 component</td>
   </tr>
   <tr>
-    <td>1.2.4.1</td>
+    <td>1.8.1.4</td>
     <td>K00382</td>
     <td>POGLOKJJ_06302</td>
     <td>dihydrolipoyl dehydrogenase</td>
@@ -510,13 +511,13 @@ To trace these pathways, KEGG pathways was used and put together as follows.
     <td>S-malonyltransferase</td>
   </tr>
   <tr>
-    <td>2.3.1.180</td>
+    <td>2.3.1.179</td>
     <td>K09458</td>
-    <td>POGLOKJJ_02239</td>
+    <td>POGLOKJJ_03878</td>
     <td>3-oxoacyl-[acyl-carrier-protein] synthase II</td>
   </tr>
   <tr>
-    <td>1.1.1.100</td>
+    <td>2.3.1.180</td>
     <td>K00648</td>
     <td>POGLOKJJ_02239</td>
     <td>3-oxoacyl-[acyl-carrier-protein] synthase III</td>
@@ -525,12 +526,12 @@ To trace these pathways, KEGG pathways was used and put together as follows.
     <td>1.1.1.100</td>
     <td>K00059</td>
     <td>POGLOKJJ_01636</td>
-    <td>3-oxoacyl-[acyl-carrier protein] reductase III</td>
+    <td>3-oxoacyl-[acyl-carrier protein] reductase</td>
   </tr>
   <tr>
-    <td>1.3.1.10</td>
-    <td>K00070</td>
-    <td>POGLOKJJ_06541</td>
+    <td>1.3.1.104</td>
+    <td>K10780</td>
+    <td>POGLOKJJ_00778</td>
     <td>enoyl-[acyl-carrier protein] reductase III</td>
   </tr>
   <tr>
@@ -538,8 +539,6 @@ To trace these pathways, KEGG pathways was used and put together as follows.
     <td>K01897</td>
     <td>POGLOKJJ_06872</td>
     <td>long-chain-fatty-acid-CoA ligase</td>
-    <td></td>
-    <td></td>
   </tr>
   <tr>
     <td colspan="6" align="center"><b>Type II PKS/Tetracycline synthesis</b></td>
@@ -558,7 +557,7 @@ To trace these pathways, KEGG pathways was used and put together as follows.
     <td>POGLOKJJ_00767</td>
     <td>minimal PKS ketosynthase</td>
     <td>2.39</td>
-    <td>-1.206</td>
+    <td>-1.205</td>
   </tr>
   <tr>
     <td>OxyB</td>
@@ -566,7 +565,7 @@ To trace these pathways, KEGG pathways was used and put together as follows.
     <td>POGLOKJJ_00768</td>
     <td>minimal PKS chain-length factor</td>
     <td>1.977</td>
-    <td>-12.167</td>
+    <td>-12.161</td>
   </tr>
   <tr>
     <td>OxyC</td>
@@ -574,23 +573,23 @@ To trace these pathways, KEGG pathways was used and put together as follows.
     <td>POGLOKJJ_00769</td>
     <td>minimal PKS acyl carrier protein</td>
     <td>1.528</td>
-    <td>-11.073</td>
-  </tr>
-  <tr>
-    <td>OxyL</td>
-    <td>K14220</td>
-    <td>POGLOKJJ_00775</td>
-    <td>ketoreductase</td>
-    <td>2.86</td>
-    <td>-13.312</td>
+    <td>-11</td>
   </tr>
   <tr>
     <td>OxyJ</td>
+    <td>K12420</td>
+    <td>POGLOKJJ_00775</td>
+    <td>ketoreductase</td>
+    <td>2.86</td>
+    <td>-13.31</td>
+  </tr>
+  <tr>
+    <td>OxyK</td>
     <td>K14249</td>
     <td>POGLOKJJ_00776</td>
     <td>bifunctional cyclase/aromatase</td>
     <td>2.466</td>
-    <td>-12.982</td>
+    <td>-12.98</td>
   </tr>
   <tr>
     <td>OxyN</td>
@@ -601,51 +600,63 @@ To trace these pathways, KEGG pathways was used and put together as follows.
     <td>-12.166</td>
   </tr>
   <tr>
-    <td>OxyE</td>
+    <td>OxyF</td>
     <td>K14251</td>
-    <td>POGLOKJJ_00780</td>
-    <td>6-methyltransferase</td>
+    <td>POGLOKJJ_00772</td>
+    <td>C-methyltransferase</td>
     <td>2.622</td>
-    <td>-13.711</td>
+    <td>-13.717</td>
   </tr>
   <tr>
-    <td>OxyF</td>
+    <td>OxyL</td>
     <td>K14252</td>
-    <td>POGLOKJJ_00781</td>
+    <td>POGLOKJJ_00777</td>
     <td>6-methyltetramide 4-monooxygenase</td>
     <td>2.361</td>
-    <td>-12.528</td>
+    <td>-12.53</td>
   </tr>
   <tr>
     <td>OxyQ</td>
-    <td>K14253</td>
+    <td>K14254</td>
     <td>POGLOKJJ_00782</td>
-    <td>4-aminoanhydrotetracycline N4-methyltransferase</td>
+    <td>aminotransferase</td>
+    <td>2.704</td>
+    <td>-12.421</td>
+  </tr>
+  <tr>
+    <td>2.1.1.335</td>
+    <td>K14255</td>
+    <td>POGLOKJJ_00785</td>
+    <td>4-amino-anhydrotetracylcine N4-methyltransferase</td>
     <td>2.291</td>
-    <td>-8.972</td>
+    <td>-8.978</td>
   </tr>
   <tr>
     <td>1.14.13.38</td>
-    <td>K23104</td>
-    <td>POGLOKJJ_00783</td>
+    <td>K14256</td>
+    <td>POGLOKJJ_00784</td>
     <td>anhydrotetracycline 6-monooxygenase</td>
     <td>1.976</td>
-    <td>-10.523</td>
+    <td>-12.501</td>
   </tr>
   <tr>
-    <td>1.3.99.27</td>
-    <td>K14254</td>
-    <td>POGLOKJJ_00784</td>
-    <td>tetracycline dehydrogenase</td>
-    <td>3.05</td>
-    <td>-12.677</td>
-  </tr>
-  <tr>
-    <td>1.3.99.27</td>
-    <td>K21997</td>
-    <td>POGLOKJJ_00785</td>
+    <td>1.3.98.4</td>
+    <td>K21301</td>
+    <td>POGLOKJJ_00783</td>
     <td>5a,11a-didehydrotetracycline reductase</td>
+    <td>3.05</td>
+    <td>-12.671</td>
+  </tr>
+  <tr>
+    <td>1.12.19.49</td>
+    <td>K21297</td>
+    <td>POGLOKJJ_02230</td>
+    <td>flavin reductase</td>
     <td rowspan="2">not significant</td>
     <td rowspan="2">not significant</td>
   </tr>
 </table>
+
+The results show that most of the genes involved in glycolysis and fatty acid biosynthesis were not affected between the strains as the difference in fold change were not significant (p_adj > 0.05). This shows that the mutagenesis which happened in the mutant strains did not increase the expression of those genes/enzymes for more precursors to boost oxytetracycline production but rather they could have boosted the utilization of other carbon sources to produce acetyl-CoA/malonyl-CoA.
+
+On the other hand, the enzymes involved in oxytetracycline synthesis were clearly affected in the mutant strains. The fold changes of those enzymes was nearly doubled in the hyperproducer showing that mutagenesis has improved the expression of those enzymes, which also adds evidence to the hypothesis that some other carbon source would have been prioritized to match this. In contrast, the enzymes were heavily downregulated in the chassis strain as expected, matching the expectation that the genes responsible for oxytetracycline synthesis has been removed in the chassis strain. 
