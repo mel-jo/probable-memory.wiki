@@ -168,7 +168,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   <tr>
     <td rowspan="1">5th May, 2025</td>
     <td>Synteny Analysis</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Polished genome assemblies</td>
     <td>MUMmerplot + Mauve</td>
     <td>2 hrs</td>
@@ -176,7 +176,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   <tr>
     <td rowspan="1">13th May, 2025</td>
     <td>Metabolic mapping</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>Annotated gene assemblies</td>
     <td>w/ KEGG mapper</td>
     <td>2 hrs</td>
