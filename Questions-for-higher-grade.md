@@ -208,6 +208,78 @@ PROKKA can detect CDS, tRNAs, rRNAs, ncRNAs, and signal peptides. Prediction on 
 * Manually checking the terms assigned (not really feasible)
 * Checking the consistency of annotation across strains
 
+### Homology Search
+
+***What available variants of Blast+ are out there and what type of query/database do they use?***
+
+BLAST+ comprises of 5 tools which can be used to do local alignment of different types of biological sequences (DNA/AA)
+
+| Type of BLAST | Query/Database                                                                              | Purpose                                          |
+|---------------|---------------------------------------------------------------------------------------------|--------------------------------------------------|
+| blastn        | NT query against NT database                                                                | similar DNA sequences                            |
+| blastp        | AA query against AA database                                                                | similar proteins                                 |
+| blastx        | NT query is translated to AA query and then compared against AA database                    | possible protein coding regions in a NT sequence |
+| tblastn       | compares a AA query against a NT database translated in all frames                          | DNA regions which could encode a given protein   |
+| tblastx       | both NT query and NT database is translated in all frames, and compares the AA translations | distant nucleotide homologies at protein level   |
+
+***How relevant is the output format that you choose?***
+
+The output format depends on the purpose:
+
+* it affects how readable the output needs to be like `.txt` for just looking or `.csv` to see the results in a tabular form etc.,
+* if the output needs to be used for some downstream analysis, it has to be produced in a certain specific format. 
+For eg: ACT takes in the blast output in form of `.blast`.
+
+### Mapping
+
+***What are SAM files and what information can we find in them? How are BAM files different from SAM files and why do we always want to have BAM instead of SAM files?***
+
+Sequence alignment map (SAM) files stores the results of aligning sequencing reads (DNA/RNA/long/short) to a reference genome. This is a sample entry from a `.sam` file generated from mapping a DNA short read onto a genome. 
+
+```
+SRR24413071.96  83      contig_3        160334  60      270M    =       160188  -416    CGGCCGCTACCGCATCACCGAACACGGCGACCCGGCCGACCGGATCTCGTACGCGGACTTCGCGGTCGCCCTGCTCGACGAGGCCGAGTCGCCTCGGCATCACCGTGCCGCCGTTTGTGTGCGTGAGGGGTGACGACGACGGATGGCTTCGGCAGGGCCGTCTAAGCCCCCGCTCCCCGCTCCTCCACCCGCCGCGCCGCCAGCGCGAGTTCCGCGGCCACGGGGGCGAGGGCCTCTTCGGTGAGGAAACCCTCTGCCACGGGTATCCCG >;EDB@>9?;B@6?:3B:5FF<7D:BEDDDDCGGGC3GDDCGGGD5GGC=GGEEGCGGGGDGGDGGGGDFFCE>ECGGGGEEEEFGGGGEE>GCEFGFGGFFGEC*GGGEC>E
+```
+This entry shows the read name, a bitwise flag which shows the nature of the read, the contig of reference genome on which the read got mapped, mapping position of the read, mapping quality, how much of the bases were mapped, sequence of the read and its phred quality. 
+
+Binary alignment map (BAM) files is the binary compression version of SAM files and it is most preferred as they are considerably smaller in size and they can be processed must faster by downstream tools. 
+
+***What percentage of your reads map back to your contigs? Why do you think that is?*** 
+
+Around 20% of the RNA short reads got mapped back to the contigs on the R7 reference genome. A major chunk of the reads do get mapped but they are mapped to the regions of genome which don't have any features attributed to them. 
+
+***What do you interpret from your read coverage differences across the genome?***
+
+There was a visible dip in the mutant strains read coveraged compared to the wild type. This is possible due to the loss in genetic material (and genes) in both the mutants compared to the wild-type strain. 
+
+***Do you see big differences between replicates?*** 
+
+The difference in the reads which got mapped (on regions with features) were not much different between replicates except in one strain. In DV3 strain, a lot more reads got mapped in one replicate compared to the other two replicates. 
+
+### Read Counting
+
+***What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?***
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/9c9a7ea6-63c8-436d-8624-f5e954908163" width="900"/>
+</p>
+
+The histogram shows that most of the genes were expressed at low levels whilst a small set of genes were expressed in high rates. This pattern shows that gene expression is not uniform. Some genes are highly active, while many are only weakly expressed or silent. A minimum threshold can be set to determine if a gene is expressed or not. I had used a CPM filter to weed out genes which were not expressed at all. 
+
+### Expression analyses   
+
+***If your expression results differ from those in the published article, why could be?***  
+
+| HP126 vs R7 | In paper | Project |
+|-------------------------------------|----------|---------|
+| % of genes differentially expressed | 29.3%    | 32.1%   |
+| % upregulated                       | 11.1%    | 12.7%   |
+| % downregulated                     | 18.3%    | 19.4%   |
+
+***How do the different samples and replicates cluster together?***  
+
+***How did you sort your differential expression results? Why?*** 
+
+***Do you need a normalization step? What would you normalize against? Does DESeq do it?*** 
 ## For Grade 5
 
 ### Reads quality control 
