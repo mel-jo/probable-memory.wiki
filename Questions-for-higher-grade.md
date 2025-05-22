@@ -376,6 +376,65 @@ In DNA long reads, Canu correction was done. This step is a bit crucial as these
 
 ***How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?*** 
 
+| ORFs/CDSs found | In paper | Project |
+|------------|----------|---------|
+| Chromosome | 8069     | 8226    |
+| Plasmid    | 296      | 297     |
+| Total      | 8365     | 8523    |
+
 ***How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?***  
 
-Around 50% of the CDS's were marked as hypothetical proteins when naive Prokka was run and it dropped to ~25% when Prokka was run with a reference annotated genome. This happens because these proteins 
+Around 50% of the CDS's were marked as hypothetical proteins when naive Prokka was run and it dropped to ~25% when Prokka was run with a reference annotated genome. The reason why this happens is because those predicted CDS's do not have significant similarity to any entries from the internal databases Prokka uses for functional annotation, hence labelling them as "hypothetical protein". One way I had implemented to solve this issue was by providing an annotated reference genome which had cut the number of CDS's labelled as hypothetical proteins by half. On top of this, I did an second functional annotation using eggNOG-mapper which cut down the CDS's which were left unlabelled to ~7%.  
+
+### Homology search
+
+***What is the e-value and the bitscore? How do they relate to your database’s size? Do we expect low or high values of e-values and bitscores for the best blast matches?***
+
+e-value is the number of expected hits of similar quality which could be found just by chance in a database. **Lower the e-value**, the better and more significant the match is. It could be dependent on the size of the database as the size increases, the chance to find the query sequence also increases. 
+
+bitscore is a normalized score that considers the alignment score, the scoring system used and corrects them for statistical effects. It gives an idea of how good the alignment is. **Higher bitscore** means its a good alignment. This does not depend on the size of the database as it's just shows the quality of the alignment itself. 
+ 
+### Mapping  
+
+***What can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?***
+
+Reasons why mRNA reads cannot map properly:
+
+* Sequencing errors in the reads
+* Genetic variations like SNP's, indels etc.,
+* Incomplete or incorrect genome annotation
+* Reads which span exon-exon junction arent present in the genomic data, which makes mapping hard 
+* Contamination of reads from rRNA, plasmids, other organisms, adapters from sequencing etc.,
+* Low complexity regions in the genome
+
+Yes it will differ between eukaryotes and prokaryotes. In eukaryotes, mRNA splicing leads to reads spanning exon-exon junctions, hence the aligners must handle such split alignments accordingly (like a splice-aware aligner, STAR). But in prokaryotes there is no splicing so its easier to just map the reads onto the genes. 
+
+***Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping?***
+
+* Some reads map to genomic regions not annotated as genes.
+* Reads may be from non coding RNAs or other regulatory regions
+* Contaminants
+* Random sequences or low-complexity reads may fail to map
+
+For total RNA-seq, there is more non-coding and rRNA reads. For mRNA-seq, the proportion of non-coding reads is lower but still present due to incomplete annotation or genomic DNA contamination.
+
+### Expression analyses   
+
+***What effect and implications does the p-value selection have on the expression results?***
+
+The p-value threshold decides which genes are considered significantly expressed. A lower p-value threshold would reduce false positives but increase false negatives missing truly significant genes whilst a higher p-value threshold increases the chances for more false negatives, letting in genes which aren't actually differently expressed. 
+
+***What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?***
+
+p-value is the probability of an observation to occur by chance under null hypothesis. Whilst q-value or adjusted p-value is the minimum false discovery rate at which a test is called significant. In other words, it is the p-value adjusted for multiple testing to control the expected number of false positives. 
+
+The q-value should be used to determine statistical significance when dealing with large data like RNA-seq because thousands of genes are tested here. Using a single p-value would bloat the number of false positives and hence has to be corrected.
+  
+***What would you do to increase the statistical power of your expression analysis?*** 
+
+In my differential expression analysis, I used some techniques to improve the statistical power: 
+
+* 3 biological replicates per strain was used, which helps to account for biological variability and increases confidence in detected differences.
+* Before running DESeq2, I applied a CPM filter keeping genes which had atleast 1 CPM in 3 or more replicates. This removes genes with very low expression, reducing noise and improving the power to detect actually differentially expressed genes.
+* DESeq2 is used for normalization and statistical analysis, which models count data accurately and uses shrinkage estimators for fold changes (lfcShrink + apeglm) further stabilizing the results.
+* Then I had filtered results based on adjusted p-values, controlling for multiple testing and reducing the risk of false positives.
