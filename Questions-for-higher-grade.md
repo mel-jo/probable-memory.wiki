@@ -168,20 +168,20 @@ Other letters can mostly be expected to be seen in unpolished assemblies.
 
 ***How does your assembly compare with the reference assembly? What could have caused the differences?***
 
-***Do you think your assembly is better/worse than the public one?***
-
 (Discussed in context of comparing R7 assembly with the assembly submitted by the authors of Beganovic et al., [in NCBI](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_022760195.1/))
 
-The assembly I have is slightly worse than the public assembly. Here are some of the key statistics which can be compared:
+| Metric     | Public R7 assembly | R7 assembly from Flye | R7 assembly from Canu |
+|------------|--------------------|-----------------------|-----------------------|
+| Size       | 9,660,595          | 9,653,734             | 9,410,713             |
+| # contigs  | 2                  | 2                     | 5                     |
+| N50        | 9.4 Mb             | 9.3 Mb                | 9.3 Mb                |
+| L50        | 1                  | 1                     | 1                     |
 
-| Metric    | R7 assembly from Flye | Public R7 assembly |
-|-----------|-----------------------|--------------------|
-| Size      | 9,653,734             | 9,660,595          |
-| # contigs | 2                     | 2                  |
-| N50       | 9.35 Mb               | 9.4 Mb             |
-| L50       | 1                     | 1                  |
+In the paper, the authors had assembled the DNA long reads separately using Flye and Canu whilst also assembled the DNA short reads using Newbler. All these assemblies were then used to put together a more cohesive complete assembly using Consed. This pipeline ensured that a complete assembly was produced for the R7 strain whilst I had assembled the long reads only wwith Flye and Canu separately and chose the best one. 
 
-Whilst the metrics nearly match upto each other, the biggest contig which corresponds to the genome of `S. rimosus` [has a gap](https://github.com/mel-jo/probable-memory/wiki/Assembly-Evaluation#r7-strain), which causes the assembly I got to have a lesser size than the public R7 assembly. 
+***Do you think your assembly is better/worse than the public one?***
+
+The assembly I have is slightly worse than the public assembly. Whilst the metrics nearly match upto each other, in assembly from Flye the biggest contig which corresponds to the genome of `S. rimosus` [has a gap](https://github.com/mel-jo/probable-memory/wiki/Assembly-Evaluation#r7-strain), which causes the assembly I got to have a lesser size than the public R7 assembly. In the assembly from Canu, it was even worse with a couple of misassemblies and more contigs. 
 
 When the assemblies for other strains are considered, they are more fragmented and have more gaps/discrepancies in comparison to the public assemblies. 
 
@@ -314,6 +314,20 @@ In the DNA short reads, preprocessing involved adapter trimming, quality trimmin
 In DNA long reads, Canu correction was done. This step is a bit crucial as these reads already possess more errors with the quality of reads hovering around 12-17. Canu detects and corrects sequencing errors using read self-overlaps. These corrected reads whilst having lower error rates will also have longer usable regions, increasing contiguity and correctness of the assemblies (although polishing was also done after assembly).
 
 ***What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?***
+
+After quality control on DNA short reads, I did not have any fails.
+
+![image](https://github.com/user-attachments/assets/aaecdeac-0ef8-4569-b6e1-9f1b09f5682d)
+
+There were a couple of warnings marked on per base sequence content and sequence length distribution. But I do not expect these warnings to create any problems. 
+
+But in contrast, the RNA short reads generated a few fails. But I was not concerned about them and did not perform any quality control there. 
+
+![image](https://github.com/user-attachments/assets/38bced72-903a-40da-8d65-17abedeb321d)
+
+* Overrepresented sequences and Sequence duplication levels: There is a handful of 30-mers which are present in <1% of the reads. But they had no hits from any known source (like adapter), hence it is possible that it is either rRNA, highly expressed mRNA or PCR artifacts. I did not think this was not an issue as in transcriptomic data it's probably expected. 
+* Per base sequence content: The nucleotide content fluctuated more in the first 6-7 bases and the last 5 bases. But with the quality of the reads at these positions still holding well, I did not think that I had to worry much about this. 
+* Per base GC content: The GC content curve was more narrower and had shifted a little compared to the "expected" normal GC curve. This is expected as well, since transcriptomic data has its own GC bias with the generalized GC curve shown by FastQC not fitting the purpose here. 
 
 ### Reads preprocessing
 
