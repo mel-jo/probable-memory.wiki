@@ -7,7 +7,6 @@ In this project, the aim is to investigate the genetic and regulatory mechanisms
 * To investigate transcriptional changes associated with overproduction and heterologous expression: Transcriptomic analyses including differential expression analyses between R7 and the mutants
 * To compare genomic structure and sequence variations between the strains: Synteny and SNP's analysis
 * To identify enriched biological processes and pathways: Metabolic reconstruction
-* To characterize plasmid gene content and their potential roles
 
 ## Samples and Data used
 The genome and transcriptome data collected by [Beganovic et al.,](https://doi.org/10.1186/s12934-023-02215-x) is used here and they are from wild type _S. rimosus_ (R7) and two mutant strains
@@ -47,7 +46,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
 </table>
 
 ## Project Pipeline
-![GA_proj_pipeline (13)](https://github.com/user-attachments/assets/9d70ef28-95d8-418d-aacd-840956cffeb9)
+![GA_proj_pipeline (15)](https://github.com/user-attachments/assets/be8cb8ae-aba9-44b7-b250-c681afd44f97)
 
 ## Timeframe
 
@@ -84,19 +83,12 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>1 hr</td>
   </tr>
   <tr>
-    <td rowspan="2">8th April, 2025</td>
+    <td rowspan="1">8th April, 2025</td>
     <td>Genome Assembly with corrected Long reads</td>
     <td>Complete</td>
     <td>Pre-processed DNA long reads</td>
-    <td>Flye</td>
-    <td>6 hrs</td>
-  </tr>
-  <tr>
-    <td>Genome Assembly with normal Long reads</td>
-    <td>Complete</td>
-    <td>DNA long reads</td>
-    <td>Flye</td>
-    <td>6 hrs</td>
+    <td>Flye and Canu</td>
+    <td>1 day</td>
   </tr>
   <tr>
     <td rowspan="3">10th April, 2025</td>
@@ -140,8 +132,8 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>Mutant strain RNA reads mapping for DE analysis</td>
     <td>Complete</td>
     <td>Annotated genome assemblies + Pre-processed mutant RNA short reads</td>
-    <td>STAR</td>
-    <td>4 hrs</td>
+    <td>BWA</td>
+    <td>1 hr</td>
   </tr>
   <tr>
     <td rowspan="1">25th April, 2025</td>
@@ -178,15 +170,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>Synteny Analysis</td>
     <td>Incomplete</td>
     <td>Polished genome assemblies</td>
-    <td>MUMmerplot + ACT</td>
-    <td>2 hrs</td>
-  </tr>
-  <tr>
-    <td rowspan="1">9th May, 2025</td>
-    <td>Gene Enrichment Analysis</td>
-    <td>Incomplete</td>
-    <td>List of DE genes from DESeq2 results</td>
-    <td>clusterProfiler + refining with rrvgo</td>
+    <td>MUMmerplot + Mauve</td>
     <td>2 hrs</td>
   </tr>
   <tr>
@@ -196,22 +180,6 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
     <td>Annotated gene assemblies</td>
     <td>w/ KEGG mapper</td>
     <td>2 hrs</td>
-  </tr>
-  <tr>
-    <td rowspan="1">15th May, 2025</td>
-    <td>Plasmid annotation</td>
-    <td>Incomplete</td>
-    <td>Plasmid contig from the polished genome assemblies + reference annotation from NCBI</td>
-    <td>PROKKA + eggnog-mapper</td>
-    <td>2 days</td>
-  </tr>
-  <tr>
-    <td rowspan="1">19th May, 2025</td>
-    <td>Search of similar plasmids in other species</td>
-    <td>Incomplete</td>
-    <td>Plasmid contig from the polished genome assemblies</td>
-    <td>BLASTn</td>
-    <td>12 hrs</td>
   </tr>
   <tr>
     <td rowspan="1">23rd May, 2025</td>
@@ -247,21 +215,13 @@ project/
 │   ├── rna_counts/         (read count matrices from featureCounts)
 │   ├── de_results/         (DESeq2 output tables)
 │       ├── mapping/
-│   ├── gene_enrichment/    (clusterProfiler and rrvgo results)
 │   ├── metabolic_maps/     (any reconstructions)
-│   ├── synteny/            (MUMmerplot + ACT outputs)
-│   ├── plasmid_eval/       (results for plasmid evaluation) 
-│       ├── annotation/       
-│       ├── blast/       
+│   ├── synteny/            (MUMmerplot + Mauve outputs)     
 │   ├── plots/              (any miscellaneous plots for later, for eg. Saturation analysis)
 ├── scripts/                (bash, R, python scripts used for the analyses)
 │   ├── preprocessing/
 │   ├── assembly/
-│   ├── mapping/
-│   ├── annotations/
+│   ├── annotation/
 │   ├── de_analysis/
 │   ├── synteny/
-│   ├── metabolic_map/
-│   ├── snp/
-│   ├── plasmid_eval/
 ```
