@@ -275,11 +275,22 @@ The histogram shows that most of the genes were expressed at low levels whilst a
 | % upregulated                       | 11.1%    | 12.7%   |
 | % downregulated                     | 18.3%    | 19.4%   |
 
+The differences are minor. It could be because of the difference in the genes which were predicted. In the paper, 8365 ORFs were found in total. Whereas in the project I found 8523 ORFs in total. This slight discrepancy could have caused the increased % of DEGs. 
+
 ***How do the different samples and replicates cluster together?***  
+
+The PCA plot revealed that the RNA-seq replicates from the same strain clustered well together, showing minimal variation between the replicates. On the other hand, the replicates from each strain were clustered away from each other, showing that they have clearly different expression profiles. 
 
 ***How did you sort your differential expression results? Why?*** 
 
+I sorted the DE results by adjusted p-values and then selected the genes with the most significant changes (low p_adj values) and an absolute log(fold change) of atleast 1. p_adj values control for multiple testing, so genes with the lowest values are most significant whilst the log2FC cutoff ensures  genes with only biologically meaningful changes are considered. 
+
 ***Do you need a normalization step? What would you normalize against? Does DESeq do it?*** 
+
+Normalization is needed because the counts have to be balanced to the differences in sequencing depths and RNA compositions across samples/replicates so that they are comparable. DESeq2 does this on its own by using median of ratios method by estimating size factors for each sample and to normalize raw counts to account for total sequencing depth and composition biases. 
+
+[Source](https://hbctraining.github.io/DGE_workshop/lessons/02_DGE_count_normalization.html) 
+
 ## For Grade 5
 
 ### Reads quality control 
