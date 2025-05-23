@@ -1,3 +1,3 @@
-# **Start here**
+### **Start here**
 
 [Introduction](https://github.com/mel-jo/probable-memory/wiki)
