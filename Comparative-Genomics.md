@@ -116,7 +116,21 @@ contig_3_pilon  15176   .       G       A       225.422 PASS    DP=204;VDB=0.169
 
 ```
 
-At base 15176 on contig_3_pilon (the genome), the reference base G has been confidently replaced with A. 204 reads (depth - DP) support the call, all of them match the ALT allele. The call is high-quality (QUAL=225) and passes the filter applied. The genotype 1 also confirms this mutation.
+At base 15176 on contig_3_pilon (the genome), the reference base G has been confidently replaced with A. 204 reads (depth - DP) support the call, all of them match the ALT allele. The call is high-quality (QUAL=225) and passes the filter applied. The genotype 1 also confirms this mutation. To get a list of the variants which affect the genes directly, bedtools can be used which can intersect the variants found with the structurally annotated genes. 
+
+<details>
+<summary>Code</summary>
+<br>
+
+```
+bcftools query -f '%CHROM\t%POS0\t%POS\t%REF\t%ALT\n' input.vcf > snps.bed
+
+awk '$3 == "gene"' annotation.gff | awk '{OFS="\t"; print $1, $4-1, $5, $9}' > genes.bed
+
+module load BEDTools
+bedtools intersect -a snps.bed -b genes.bed -wa -wb > snps_in_genes.txt
+```
+</details>
 
 ### Results
 
@@ -185,7 +199,7 @@ This code generates the dotplot comparing both genomes in a `.pdf` file. It can 
 
 This dotplot clearly shows that there are two inversions seen in the genome of HP126 compared to the wild-type strain which is also confirmed by the mauve alignment. There was 5 LCB's identified which were rearranged in the hyperproducer during mutagenesis. Notably there are six segments of deletion - between block 2 and 3 of ~170.5 kbp, 4 segments in block 4 of ~90.4 kbp and after block 5 of ~550.8 kbp - all which matches the results from the paper. These deletions has led to the loss of 732 CDS from the main genome. (some of these CDS are marked as hypothetical proteins)
 
-
+Interestingly enough, out of the variants found none of them were present in the genes responsible for oxytetracycline synthesis. This and the extensive rearrangements and deletions seen in the hyperproducer compared to the wild-type strain shows that there are some changes on the transcription factors or regulatory mechanisms, which could be the reason for the overexpression of those genes rather than the genes being affected directly. 
 
 
 
