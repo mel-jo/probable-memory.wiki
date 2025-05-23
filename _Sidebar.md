@@ -2,7 +2,7 @@
 
 ## _**[Introduction](https://github.com/mel-jo/probable-memory/wiki)**_   
 
-## _**[Preprocessing of Reads](https://github.com/mel-jo/probable-memory/wiki/De-novo-Genome-Assembly)**_                                                   
+## _**[Preprocessing of Reads](https://github.com/mel-jo/probable-memory/wiki/Preprocessing-of-Reads)**_                                                   
 ### _**[DNA Long Reads](https://github.com/mel-jo/probable-memory/wiki/Preprocessing-of-Reads#dna-long-reads)**_                                   
 ### _**[DNA/RNA Short Reads](https://github.com/mel-jo/probable-memory/wiki/Preprocessing-of-Reads#dna-and-rna-short-reads)**_                                                                                           
  
