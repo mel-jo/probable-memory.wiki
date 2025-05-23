@@ -1,3 +1,3 @@
-### **Start here**
+### **Contents**
 
-[Introduction](https://github.com/mel-jo/probable-memory/wiki)
+_**[Introduction](https://github.com/mel-jo/probable-memory/wiki)**_
