@@ -184,7 +184,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
   <tr>
     <td rowspan="1">23rd May, 2025</td>
     <td>Wiki submission</td>
-    <td>Incomplete</td>
+    <td>Complete</td>
     <td>-</td>
     <td>GitHub</td>
     <td>-</td>
