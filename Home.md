@@ -46,7 +46,7 @@ The genome and transcriptome data collected by [Beganovic et al.,](https://doi.o
 </table>
 
 ## Project Pipeline
-![GA_proj_pipeline (15)](https://github.com/user-attachments/assets/be8cb8ae-aba9-44b7-b250-c681afd44f97)
+![GA_proj_pipeline (2)](https://github.com/user-attachments/assets/e21dcdee-eca9-40f0-9b85-553c166929e9)
 
 ## Timeframe
 
