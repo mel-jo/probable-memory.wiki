@@ -205,4 +205,19 @@ Putting everything in together:
 
 In conclusion, combining Prokka with a high quality reference annotated genome for gene structure and eggNOG-mapper for function provides a balanced genome annotation strategy.
 
+## Output for this step
+
+### From Prokka 
+
+These are the files of interest generated from Prokka:
+
+* `.gff` file which gives the headers alloted by Prokka for each CDSs, and the probable functional annotation for those CDSs along with their positions in the genome.
+* `.ffn` file which has all the CDSs predicted
+* `.faa` file which has all the CDSs predicted, translated into amino acid sequences
+* `.gbk` file is a more formatted file, which has all the details about the CDSs predicted, the functional annotations, positions etc., resembling an entry from GenBank/RefSeq
+* `.log` file
+
+### From eggNOG-mapper
+
+`.annotations` file has all the details of the predicted functional annotations from the CDSs found out with Prokka. 
 
