@@ -28,7 +28,7 @@
 
 ## _**[Comparative Genomics](https://github.com/mel-jo/probable-memory/wiki/Comparative-Genomics)**_
 
-### _**[Questions for higher grade](https://github.com/mel-jo/probable-memory/wiki/Questions-for-higher-grade)**_
+## _**[Questions for higher grade](https://github.com/mel-jo/probable-memory/wiki/Questions-for-higher-grade)**_
 ### _**[For Grade 4](https://github.com/mel-jo/probable-memory/wiki/Questions-for-higher-grade#for-grade-4)**_
 ### _**[For Grade 5](https://github.com/mel-jo/probable-memory/wiki/Questions-for-higher-grade#for-grade-5)**_
 
