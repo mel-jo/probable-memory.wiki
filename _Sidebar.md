@@ -17,8 +17,6 @@
 ### _**[HP126](https://github.com/mel-jo/probable-memory/wiki/Assembly-Evaluation#hp126-strain)**_
 ### _**[DV3](https://github.com/mel-jo/probable-memory/wiki/Assembly-Evaluation#dv3-strain)**_                                   
 
-## _**[Assembly Polishing](https://github.com/mel-jo/probable-memory/wiki/Assembly-Polishing)**_   
-
 ## _**[Annotation](https://github.com/mel-jo/probable-memory/wiki/Annotation)**_  
 
 ## _**[Differential Expression Analysis](https://github.com/mel-jo/probable-memory/wiki/Differential-Expression-Analysis)**_  
